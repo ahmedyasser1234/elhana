@@ -73,7 +73,8 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeEn: 'Super Safari Combo All-In-One',
     groupBadgeIt: 'Super Safari Combo Completo',
     focus: 'center 45%',
-    image: '/images/safari/super-safari-combo-hero.webp'
+    image: '/images/safari/super-safari-combo-hero.webp',
+    images: ['/images/safari/super-safari-combo-hero.webp']
   },
   {
     slug: 'authentic-bedouin-experience-dinner',
@@ -83,14 +84,7 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeIt: 'Cena Beduina & Stelle',
     focus: 'center 40%',
     image: '/images/safari/bedouin/bedouin-night-henna-lady.webp',
-    images: [
-      '/images/safari/bedouin/bedouin-night-henna-lady.webp',
-      '/images/safari/bedouin/bedouin-dinner-stage-show.webp',
-      '/images/safari/bedouin/bedouin-desert-fire-show.webp',
-      '/images/safari/bedouin/bedouin-couple-traditional-costume.webp',
-      '/images/safari/bedouin/bedouin-vip-traditional-attire.webp',
-      '/images/safari/bedouin/bedouin-snake-show-guest.webp'
-    ]
+    images: ['/images/safari/bedouin/bedouin-night-henna-lady.webp']
   },
   {
     slug: 'camel-riding',
@@ -499,7 +493,7 @@ export default function TripStack({ startIndex = 2, trips: customTrips }) {
         categoryBadge: badgeLabel,
         group: item.group,
         image: tripImage,
-        images: item.images || (found.images && found.images.length > 0 ? found.images : [tripImage]),
+        images: item.images || [tripImage],
         href: `/experience/${found.slug}`,
         focus: item.focus || 'center 45%',
         rating: localized.rating || 4.9,
