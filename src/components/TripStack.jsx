@@ -81,8 +81,16 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeAr: 'سهرة وعشاء بدوي ورصد النجوم',
     groupBadgeEn: 'Bedouin Dinner & Stargazing',
     groupBadgeIt: 'Cena Beduina & Stelle',
-    focus: 'center 50%',
-    image: '/images/safari/bedouin/vip/IMG-20260722-WA0352.webp'
+    focus: 'center 40%',
+    image: '/images/safari/bedouin/bedouin-night-henna-lady.webp',
+    images: [
+      '/images/safari/bedouin/bedouin-night-henna-lady.webp',
+      '/images/safari/bedouin/bedouin-dinner-stage-show.webp',
+      '/images/safari/bedouin/bedouin-desert-fire-show.webp',
+      '/images/safari/bedouin/bedouin-couple-traditional-costume.webp',
+      '/images/safari/bedouin/bedouin-vip-traditional-attire.webp',
+      '/images/safari/bedouin/bedouin-snake-show-guest.webp'
+    ]
   },
   {
     slug: 'camel-riding',

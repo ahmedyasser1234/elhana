@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-28T13:54:30.418Z",
+  "generated": "2026-11-28T15:10:13.963Z",
   "items": [
     {
       "url": "/images/safari/atv/double/dinner/WhatsApp Image 2026-10-05 at 11.26.00 AM (1).jpeg",
@@ -200,112 +200,298 @@
       "rel": "/images/safari/atv/single/WhatsApp Image 2026-10-10 at 10.28.52 AM.jpeg"
     },
     {
+      "url": "/images/safari/bedouin/892177509_17942589969383333_7399989627394469595_n.jpg",
+      "name": "892177509_17942589969383333_7399989627394469595_n.jpg",
+      "type": "image",
+      "rel": "/images/safari/bedouin/892177509_17942589969383333_7399989627394469595_n.jpg"
+    },
+    {
+      "url": "/images/safari/bedouin/893196400_17942590104383333_5469459560632091522_n.jpg",
+      "name": "893196400_17942590104383333_5469459560632091522_n.jpg",
+      "type": "image",
+      "rel": "/images/safari/bedouin/893196400_17942590104383333_5469459560632091522_n.jpg"
+    },
+    {
+      "url": "/images/safari/bedouin/893589948_17942590029383333_5819565768052266533_n.jpg",
+      "name": "893589948_17942590029383333_5819565768052266533_n.jpg",
+      "type": "image",
+      "rel": "/images/safari/bedouin/893589948_17942590029383333_5819565768052266533_n.jpg"
+    },
+    {
+      "url": "/images/safari/bedouin/899537248_17942590008383333_1773604674286420697_n.jpg",
+      "name": "899537248_17942590008383333_1773604674286420697_n.jpg",
+      "type": "image",
+      "rel": "/images/safari/bedouin/899537248_17942590008383333_1773604674286420697_n.jpg"
+    },
+    {
+      "url": "/images/safari/bedouin/899931736_17942589876383333_8413727035054686797_n.jpg",
+      "name": "899931736_17942589876383333_8413727035054686797_n.jpg",
+      "type": "image",
+      "rel": "/images/safari/bedouin/899931736_17942589876383333_8413727035054686797_n.jpg"
+    },
+    {
+      "url": "/images/safari/bedouin/900647135_17942589879383333_1833485772458607850_n.jpg",
+      "name": "900647135_17942589879383333_1833485772458607850_n.jpg",
+      "type": "image",
+      "rel": "/images/safari/bedouin/900647135_17942589879383333_1833485772458607850_n.jpg"
+    },
+    {
+      "url": "/images/safari/bedouin/900859802_17942590011383333_7807711082410834984_n.jpg",
+      "name": "900859802_17942590011383333_7807711082410834984_n.jpg",
+      "type": "image",
+      "rel": "/images/safari/bedouin/900859802_17942590011383333_7807711082410834984_n.jpg"
+    },
+    {
+      "url": "/images/safari/bedouin/902212868_17942589906383333_910117168122434064_n.jpg",
+      "name": "902212868_17942589906383333_910117168122434064_n.jpg",
+      "type": "image",
+      "rel": "/images/safari/bedouin/902212868_17942589906383333_910117168122434064_n.jpg"
+    },
+    {
+      "url": "/images/safari/bedouin/bedouin-couple-traditional-costume.jpg",
+      "name": "bedouin-couple-traditional-costume.jpg",
+      "type": "image",
+      "rel": "/images/safari/bedouin/bedouin-couple-traditional-costume.jpg"
+    },
+    {
+      "url": "/images/safari/bedouin/bedouin-couple-traditional-costume.webp",
+      "name": "bedouin-couple-traditional-costume.webp",
+      "type": "image",
+      "rel": "/images/safari/bedouin/bedouin-couple-traditional-costume.webp"
+    },
+    {
+      "url": "/images/safari/bedouin/bedouin-desert-fire-show.jpg",
+      "name": "bedouin-desert-fire-show.jpg",
+      "type": "image",
+      "rel": "/images/safari/bedouin/bedouin-desert-fire-show.jpg"
+    },
+    {
+      "url": "/images/safari/bedouin/bedouin-desert-fire-show.webp",
+      "name": "bedouin-desert-fire-show.webp",
+      "type": "image",
+      "rel": "/images/safari/bedouin/bedouin-desert-fire-show.webp"
+    },
+    {
+      "url": "/images/safari/bedouin/bedouin-dinner-stage-show.jpg",
+      "name": "bedouin-dinner-stage-show.jpg",
+      "type": "image",
+      "rel": "/images/safari/bedouin/bedouin-dinner-stage-show.jpg"
+    },
+    {
+      "url": "/images/safari/bedouin/bedouin-dinner-stage-show.webp",
+      "name": "bedouin-dinner-stage-show.webp",
+      "type": "image",
+      "rel": "/images/safari/bedouin/bedouin-dinner-stage-show.webp"
+    },
+    {
+      "url": "/images/safari/bedouin/bedouin-night-henna-lady.jpg",
+      "name": "bedouin-night-henna-lady.jpg",
+      "type": "image",
+      "rel": "/images/safari/bedouin/bedouin-night-henna-lady.jpg"
+    },
+    {
+      "url": "/images/safari/bedouin/bedouin-night-henna-lady.webp",
+      "name": "bedouin-night-henna-lady.webp",
+      "type": "image",
+      "rel": "/images/safari/bedouin/bedouin-night-henna-lady.webp"
+    },
+    {
+      "url": "/images/safari/bedouin/bedouin-night-portrait-bw.jpg",
+      "name": "bedouin-night-portrait-bw.jpg",
+      "type": "image",
+      "rel": "/images/safari/bedouin/bedouin-night-portrait-bw.jpg"
+    },
+    {
+      "url": "/images/safari/bedouin/bedouin-night-portrait-bw.webp",
+      "name": "bedouin-night-portrait-bw.webp",
+      "type": "image",
+      "rel": "/images/safari/bedouin/bedouin-night-portrait-bw.webp"
+    },
+    {
+      "url": "/images/safari/bedouin/bedouin-snake-show-guest.jpg",
+      "name": "bedouin-snake-show-guest.jpg",
+      "type": "image",
+      "rel": "/images/safari/bedouin/bedouin-snake-show-guest.jpg"
+    },
+    {
+      "url": "/images/safari/bedouin/bedouin-snake-show-guest.webp",
+      "name": "bedouin-snake-show-guest.webp",
+      "type": "image",
+      "rel": "/images/safari/bedouin/bedouin-snake-show-guest.webp"
+    },
+    {
+      "url": "/images/safari/bedouin/bedouin-snake-show-performer.jpg",
+      "name": "bedouin-snake-show-performer.jpg",
+      "type": "image",
+      "rel": "/images/safari/bedouin/bedouin-snake-show-performer.jpg"
+    },
+    {
+      "url": "/images/safari/bedouin/bedouin-snake-show-performer.webp",
+      "name": "bedouin-snake-show-performer.webp",
+      "type": "image",
+      "rel": "/images/safari/bedouin/bedouin-snake-show-performer.webp"
+    },
+    {
+      "url": "/images/safari/bedouin/bedouin-vip-traditional-attire.jpg",
+      "name": "bedouin-vip-traditional-attire.jpg",
+      "type": "image",
+      "rel": "/images/safari/bedouin/bedouin-vip-traditional-attire.jpg"
+    },
+    {
+      "url": "/images/safari/bedouin/bedouin-vip-traditional-attire.webp",
+      "name": "bedouin-vip-traditional-attire.webp",
+      "type": "image",
+      "rel": "/images/safari/bedouin/bedouin-vip-traditional-attire.webp"
+    },
+    {
+      "url": "/images/safari/bedouin/dinner/892177509_17942589969383333_7399989627394469595_n.jpg",
+      "name": "892177509_17942589969383333_7399989627394469595_n.jpg",
+      "type": "image",
+      "rel": "/images/safari/bedouin/dinner/892177509_17942589969383333_7399989627394469595_n.jpg"
+    },
+    {
+      "url": "/images/safari/bedouin/dinner/893196400_17942590104383333_5469459560632091522_n.jpg",
+      "name": "893196400_17942590104383333_5469459560632091522_n.jpg",
+      "type": "image",
+      "rel": "/images/safari/bedouin/dinner/893196400_17942590104383333_5469459560632091522_n.jpg"
+    },
+    {
+      "url": "/images/safari/bedouin/dinner/893589948_17942590029383333_5819565768052266533_n.jpg",
+      "name": "893589948_17942590029383333_5819565768052266533_n.jpg",
+      "type": "image",
+      "rel": "/images/safari/bedouin/dinner/893589948_17942590029383333_5819565768052266533_n.jpg"
+    },
+    {
+      "url": "/images/safari/bedouin/dinner/899537248_17942590008383333_1773604674286420697_n.jpg",
+      "name": "899537248_17942590008383333_1773604674286420697_n.jpg",
+      "type": "image",
+      "rel": "/images/safari/bedouin/dinner/899537248_17942590008383333_1773604674286420697_n.jpg"
+    },
+    {
+      "url": "/images/safari/bedouin/dinner/899931736_17942589876383333_8413727035054686797_n.jpg",
+      "name": "899931736_17942589876383333_8413727035054686797_n.jpg",
+      "type": "image",
+      "rel": "/images/safari/bedouin/dinner/899931736_17942589876383333_8413727035054686797_n.jpg"
+    },
+    {
+      "url": "/images/safari/bedouin/dinner/900647135_17942589879383333_1833485772458607850_n.jpg",
+      "name": "900647135_17942589879383333_1833485772458607850_n.jpg",
+      "type": "image",
+      "rel": "/images/safari/bedouin/dinner/900647135_17942589879383333_1833485772458607850_n.jpg"
+    },
+    {
+      "url": "/images/safari/bedouin/dinner/900859802_17942590011383333_7807711082410834984_n.jpg",
+      "name": "900859802_17942590011383333_7807711082410834984_n.jpg",
+      "type": "image",
+      "rel": "/images/safari/bedouin/dinner/900859802_17942590011383333_7807711082410834984_n.jpg"
+    },
+    {
+      "url": "/images/safari/bedouin/dinner/902212868_17942589906383333_910117168122434064_n.jpg",
+      "name": "902212868_17942589906383333_910117168122434064_n.jpg",
+      "type": "image",
+      "rel": "/images/safari/bedouin/dinner/902212868_17942589906383333_910117168122434064_n.jpg"
+    },
+    {
       "url": "/images/safari/bedouin/dinner/dinner_bedouin_video_1.mp4",
       "name": "dinner_bedouin_video_1.mp4",
       "type": "video",
       "rel": "/images/safari/bedouin/dinner/dinner_bedouin_video_1.mp4"
     },
     {
-      "url": "/images/safari/bedouin/standard/camel-caravan.jpg",
-      "name": "camel-caravan.jpg",
+      "url": "/images/safari/bedouin/standard/892177509_17942589969383333_7399989627394469595_n.jpg",
+      "name": "892177509_17942589969383333_7399989627394469595_n.jpg",
       "type": "image",
-      "rel": "/images/safari/bedouin/standard/camel-caravan.jpg"
+      "rel": "/images/safari/bedouin/standard/892177509_17942589969383333_7399989627394469595_n.jpg"
     },
     {
-      "url": "/images/safari/bedouin/standard/IMG-20260722-WA0380.jpg",
-      "name": "IMG-20260722-WA0380.jpg",
+      "url": "/images/safari/bedouin/standard/893196400_17942590104383333_5469459560632091522_n.jpg",
+      "name": "893196400_17942590104383333_5469459560632091522_n.jpg",
       "type": "image",
-      "rel": "/images/safari/bedouin/standard/IMG-20260722-WA0380.jpg"
+      "rel": "/images/safari/bedouin/standard/893196400_17942590104383333_5469459560632091522_n.jpg"
     },
     {
-      "url": "/images/safari/bedouin/standard/IMG-20260722-WA0380.webp",
-      "name": "IMG-20260722-WA0380.webp",
+      "url": "/images/safari/bedouin/standard/893589948_17942590029383333_5819565768052266533_n.jpg",
+      "name": "893589948_17942590029383333_5819565768052266533_n.jpg",
       "type": "image",
-      "rel": "/images/safari/bedouin/standard/IMG-20260722-WA0380.webp"
+      "rel": "/images/safari/bedouin/standard/893589948_17942590029383333_5819565768052266533_n.jpg"
     },
     {
-      "url": "/images/safari/bedouin/standard/IMG-20260722-WA0382.jpg",
-      "name": "IMG-20260722-WA0382.jpg",
+      "url": "/images/safari/bedouin/standard/899537248_17942590008383333_1773604674286420697_n.jpg",
+      "name": "899537248_17942590008383333_1773604674286420697_n.jpg",
       "type": "image",
-      "rel": "/images/safari/bedouin/standard/IMG-20260722-WA0382.jpg"
+      "rel": "/images/safari/bedouin/standard/899537248_17942590008383333_1773604674286420697_n.jpg"
     },
     {
-      "url": "/images/safari/bedouin/standard/IMG-20260722-WA0382.webp",
-      "name": "IMG-20260722-WA0382.webp",
+      "url": "/images/safari/bedouin/standard/899931736_17942589876383333_8413727035054686797_n.jpg",
+      "name": "899931736_17942589876383333_8413727035054686797_n.jpg",
       "type": "image",
-      "rel": "/images/safari/bedouin/standard/IMG-20260722-WA0382.webp"
+      "rel": "/images/safari/bedouin/standard/899931736_17942589876383333_8413727035054686797_n.jpg"
     },
     {
-      "url": "/images/safari/bedouin/standard/IMG-20260722-WA0384.jpg",
-      "name": "IMG-20260722-WA0384.jpg",
+      "url": "/images/safari/bedouin/standard/900647135_17942589879383333_1833485772458607850_n.jpg",
+      "name": "900647135_17942589879383333_1833485772458607850_n.jpg",
       "type": "image",
-      "rel": "/images/safari/bedouin/standard/IMG-20260722-WA0384.jpg"
+      "rel": "/images/safari/bedouin/standard/900647135_17942589879383333_1833485772458607850_n.jpg"
     },
     {
-      "url": "/images/safari/bedouin/standard/IMG-20260722-WA0384.webp",
-      "name": "IMG-20260722-WA0384.webp",
+      "url": "/images/safari/bedouin/standard/900859802_17942590011383333_7807711082410834984_n.jpg",
+      "name": "900859802_17942590011383333_7807711082410834984_n.jpg",
       "type": "image",
-      "rel": "/images/safari/bedouin/standard/IMG-20260722-WA0384.webp"
+      "rel": "/images/safari/bedouin/standard/900859802_17942590011383333_7807711082410834984_n.jpg"
     },
     {
-      "url": "/images/safari/bedouin/vip/IMG-20260722-WA0350.jpg",
-      "name": "IMG-20260722-WA0350.jpg",
+      "url": "/images/safari/bedouin/standard/902212868_17942589906383333_910117168122434064_n.jpg",
+      "name": "902212868_17942589906383333_910117168122434064_n.jpg",
       "type": "image",
-      "rel": "/images/safari/bedouin/vip/IMG-20260722-WA0350.jpg"
+      "rel": "/images/safari/bedouin/standard/902212868_17942589906383333_910117168122434064_n.jpg"
     },
     {
-      "url": "/images/safari/bedouin/vip/IMG-20260722-WA0350.webp",
-      "name": "IMG-20260722-WA0350.webp",
+      "url": "/images/safari/bedouin/vip/892177509_17942589969383333_7399989627394469595_n.jpg",
+      "name": "892177509_17942589969383333_7399989627394469595_n.jpg",
       "type": "image",
-      "rel": "/images/safari/bedouin/vip/IMG-20260722-WA0350.webp"
+      "rel": "/images/safari/bedouin/vip/892177509_17942589969383333_7399989627394469595_n.jpg"
     },
     {
-      "url": "/images/safari/bedouin/vip/IMG-20260722-WA0352.jpg",
-      "name": "IMG-20260722-WA0352.jpg",
+      "url": "/images/safari/bedouin/vip/893196400_17942590104383333_5469459560632091522_n.jpg",
+      "name": "893196400_17942590104383333_5469459560632091522_n.jpg",
       "type": "image",
-      "rel": "/images/safari/bedouin/vip/IMG-20260722-WA0352.jpg"
+      "rel": "/images/safari/bedouin/vip/893196400_17942590104383333_5469459560632091522_n.jpg"
     },
     {
-      "url": "/images/safari/bedouin/vip/IMG-20260722-WA0352.webp",
-      "name": "IMG-20260722-WA0352.webp",
+      "url": "/images/safari/bedouin/vip/893589948_17942590029383333_5819565768052266533_n.jpg",
+      "name": "893589948_17942590029383333_5819565768052266533_n.jpg",
       "type": "image",
-      "rel": "/images/safari/bedouin/vip/IMG-20260722-WA0352.webp"
+      "rel": "/images/safari/bedouin/vip/893589948_17942590029383333_5819565768052266533_n.jpg"
     },
     {
-      "url": "/images/safari/bedouin/vip/IMG-20260722-WA0354.jpg",
-      "name": "IMG-20260722-WA0354.jpg",
+      "url": "/images/safari/bedouin/vip/899537248_17942590008383333_1773604674286420697_n.jpg",
+      "name": "899537248_17942590008383333_1773604674286420697_n.jpg",
       "type": "image",
-      "rel": "/images/safari/bedouin/vip/IMG-20260722-WA0354.jpg"
+      "rel": "/images/safari/bedouin/vip/899537248_17942590008383333_1773604674286420697_n.jpg"
     },
     {
-      "url": "/images/safari/bedouin/vip/IMG-20260722-WA0354.webp",
-      "name": "IMG-20260722-WA0354.webp",
+      "url": "/images/safari/bedouin/vip/899931736_17942589876383333_8413727035054686797_n.jpg",
+      "name": "899931736_17942589876383333_8413727035054686797_n.jpg",
       "type": "image",
-      "rel": "/images/safari/bedouin/vip/IMG-20260722-WA0354.webp"
+      "rel": "/images/safari/bedouin/vip/899931736_17942589876383333_8413727035054686797_n.jpg"
     },
     {
-      "url": "/images/safari/bedouin/vip/IMG-20260722-WA0356.jpg",
-      "name": "IMG-20260722-WA0356.jpg",
+      "url": "/images/safari/bedouin/vip/900647135_17942589879383333_1833485772458607850_n.jpg",
+      "name": "900647135_17942589879383333_1833485772458607850_n.jpg",
       "type": "image",
-      "rel": "/images/safari/bedouin/vip/IMG-20260722-WA0356.jpg"
+      "rel": "/images/safari/bedouin/vip/900647135_17942589879383333_1833485772458607850_n.jpg"
     },
     {
-      "url": "/images/safari/bedouin/vip/IMG-20260722-WA0356.webp",
-      "name": "IMG-20260722-WA0356.webp",
+      "url": "/images/safari/bedouin/vip/900859802_17942590011383333_7807711082410834984_n.jpg",
+      "name": "900859802_17942590011383333_7807711082410834984_n.jpg",
       "type": "image",
-      "rel": "/images/safari/bedouin/vip/IMG-20260722-WA0356.webp"
+      "rel": "/images/safari/bedouin/vip/900859802_17942590011383333_7807711082410834984_n.jpg"
     },
     {
-      "url": "/images/safari/bedouin/vip/IMG-20260722-WA0358.jpg",
-      "name": "IMG-20260722-WA0358.jpg",
+      "url": "/images/safari/bedouin/vip/902212868_17942589906383333_910117168122434064_n.jpg",
+      "name": "902212868_17942589906383333_910117168122434064_n.jpg",
       "type": "image",
-      "rel": "/images/safari/bedouin/vip/IMG-20260722-WA0358.jpg"
-    },
-    {
-      "url": "/images/safari/bedouin/vip/IMG-20260722-WA0358.webp",
-      "name": "IMG-20260722-WA0358.webp",
-      "type": "image",
-      "rel": "/images/safari/bedouin/vip/IMG-20260722-WA0358.webp"
+      "rel": "/images/safari/bedouin/vip/902212868_17942589906383333_910117168122434064_n.jpg"
     },
     {
       "url": "/images/safari/buggy/2seater/dinner/WhatsApp Image 2026-10-10 at 10.28.50 AM (1).jpeg",
@@ -408,6 +594,18 @@
       "name": "WhatsApp Image 2026-10-11 at 6.01.35 PM.jpeg",
       "type": "image",
       "rel": "/images/safari/buggy/4seater/WhatsApp Image 2026-10-11 at 6.01.35 PM.jpeg"
+    },
+    {
+      "url": "/images/safari/buggy/polaris1000/2 (1).jpeg",
+      "name": "2 (1).jpeg",
+      "type": "image",
+      "rel": "/images/safari/buggy/polaris1000/2 (1).jpeg"
+    },
+    {
+      "url": "/images/safari/buggy/polaris1000/2 (2).jpeg",
+      "name": "2 (2).jpeg",
+      "type": "image",
+      "rel": "/images/safari/buggy/polaris1000/2 (2).jpeg"
     },
     {
       "url": "/images/safari/buggy/polaris1000/polaris-buggy-family.jpg",

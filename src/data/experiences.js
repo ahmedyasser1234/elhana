@@ -292,9 +292,12 @@ export const EXPERIENCES = [
     shortDescription: "Immerse yourself in ancient Bedouin hospitality, camel riding, sunset mountain views, barbecue dinner & oriental show.",
     description: "Journey into the serene desert as evening falls over South Sinai. Ride camels across golden sands, learn how Bedouins bake fresh unleavened bread over hot embers, savor an authentic open-air oriental BBQ dinner, and watch mesmerizing Tanoura dance and fire performances beneath the starry sky.",
     images: [
-      "/images/real/camel-caravan.jpg",
-      "/images/real/family-buggy-ride.jpg",
-      "/images/real/atv-quad.webp"
+      "/images/safari/bedouin/bedouin-night-henna-lady.webp",
+      "/images/safari/bedouin/bedouin-dinner-stage-show.webp",
+      "/images/safari/bedouin/bedouin-desert-fire-show.webp",
+      "/images/safari/bedouin/bedouin-couple-traditional-costume.webp",
+      "/images/safari/bedouin/bedouin-vip-traditional-attire.webp",
+      "/images/safari/bedouin/bedouin-snake-show-guest.webp"
     ],
     duration: "5 Hours",
     location: "Bedouin Desert Valley, Sharm El Sheikh",

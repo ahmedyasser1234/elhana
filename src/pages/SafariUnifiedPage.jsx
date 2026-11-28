@@ -417,10 +417,10 @@ export const SafariUnifiedPage = ({ defaultTab = 'atv' }) => {
         startingPrice: 20,
         galleryTitle: isAr ? 'معرض صور العشاء والسهرة البدوية الكلاسيك' : 'Classic Bedouin Dinner Photo Gallery',
         images: [
-          '/images/real/camel-caravan.jpg',
-          '/images/real/IMG-20260722-WA0380.jpg',
-          '/images/real/IMG-20260722-WA0370.jpg',
-          '/images/real/IMG-20260728-WA0106.jpg'
+          '/images/safari/bedouin/bedouin-night-henna-lady.webp',
+          '/images/safari/bedouin/bedouin-dinner-stage-show.webp',
+          '/images/safari/bedouin/bedouin-desert-fire-show.webp',
+          '/images/safari/bedouin/bedouin-couple-traditional-costume.webp'
         ]
       },
       vip: {
@@ -429,10 +429,10 @@ export const SafariUnifiedPage = ({ defaultTab = 'atv' }) => {
         startingPrice: 30,
         galleryTitle: isAr ? 'معرض صور عشاء VIP ورصد النجوم بالتليسكوب' : 'VIP Bedouin Dinner & Stargazing Gallery',
         images: [
-          '/images/safari/bedouin/vip/IMG-20260722-WA0354.jpg',
-          '/images/safari/bedouin/vip/IMG-20260722-WA0352.jpg',
-          '/images/safari/bedouin/vip/IMG-20260722-WA0350.jpg',
-          '/images/real/IMG-20260731-WA0005.jpg'
+          '/images/safari/bedouin/bedouin-night-henna-lady.webp',
+          '/images/safari/bedouin/bedouin-vip-traditional-attire.webp',
+          '/images/safari/bedouin/bedouin-dinner-stage-show.webp',
+          '/images/safari/bedouin/bedouin-snake-show-guest.webp'
         ]
       },
       romantic: {
