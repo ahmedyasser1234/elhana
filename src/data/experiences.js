@@ -881,10 +881,10 @@ export const EXPERIENCES = [
     description: "Elevate your desert safari experience with our ultra-luxury fleet of Polaris XPEDITION ADV 5-seater family buggies and high-octane 1000cc Turbo Can-Am Maverick vehicles. Engineered with heavy-duty long-travel suspension, plush bucket seats, and enclosed roll-cages for supreme power, safety, and comfort.",
     images: [
       "/images/real/user-luxury-buggy-combined.webp",
-      "/images/real/user-polaris-1000.webp",
+      "/images/real/user-polaris-yellow-1000.webp",
       "/images/real/user-canam-blue.webp",
-      "/images/real/polaris-buggy-white.webp",
-      "/images/real/family-buggy-ride.jpg"
+      "/images/real/user-polaris-1000.webp",
+      "/images/real/polaris-buggy-white.webp"
     ],
     duration: "3.5 Hours",
     location: "Sinai VIP Desert Station, Sharm El Sheikh",
