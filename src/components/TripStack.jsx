@@ -107,7 +107,8 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeEn: 'Arabian Horseback Riding',
     groupBadgeIt: 'Passeggiata a Cavallo nel Deserto',
     focus: 'center 45%',
-    image: '/images/real/horse-riding-hero.jpg'
+    image: '/images/safari/horse/horse-riding-hero.webp',
+    images: ['/images/safari/horse/horse-riding-hero.webp']
   },
   {
     slug: 'romantic-bedouin-candlelight-dinner',

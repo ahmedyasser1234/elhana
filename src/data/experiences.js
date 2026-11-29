@@ -391,8 +391,8 @@ export const EXPERIENCES = [
     shortDescription: "Gallop or walk on purebred Arabian horses across desert dunes or coastline with hotel transfers included.",
     description: "Whether you are a complete beginner or an experienced equestrian rider, enjoy an horseback ride through desert trails or coastal paths. Choose 30 minutes ($15) or 1 full hour ($25). Includes hotel pickup and safety gear.",
     images: [
-      "/images/real/horse-riding-hero.jpg",
-      "/images/real/atv-quad.webp"
+      "/images/safari/horse/horse-riding-hero.webp",
+      "/images/real/horse-riding-hero.jpg"
     ],
     duration: "2 - 3 Hours",
     location: "Desert & Coast, Sharm El Sheikh",
