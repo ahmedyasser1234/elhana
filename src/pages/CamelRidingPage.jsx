@@ -13,8 +13,8 @@ import {
 } from 'lucide-react';
 
 const CAMEL_IMAGES = [
+  '/images/safari/camel/camel-caravan.webp',
   '/images/real/camel-riding-hero.jpg',
-  '/images/real/camel-caravan.jpg',
   '/images/romantic/romantic-bedouin-candlelight-dinner.jpg',
 ];
 

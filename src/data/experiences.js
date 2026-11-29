@@ -346,14 +346,14 @@ export const EXPERIENCES = [
   {
     id: "exp-4",
     slug: "camel-riding",
-    title: "Desert Camel Caravan & Bedouin Tea",
+    title: "Desert Camel Riding Tour & Bedouin Tea",
     category: "camel",
     categoryLabel: "Camel Riding",
-    shortDescription: "Experience the timeless ship of the desert on a scenic camel trek with hotel transfers included.",
-    description: "Travel like a true desert nomad on a traditional camel caravan led by friendly Bedouin guides. Choose between 30 minutes ($10) or 1 full hour ($20). Includes hotel pickup and Bedouin tea.",
+    shortDescription: "Experience a scenic desert camel riding tour across Sinai valleys with Bedouin tea and hotel transfers included.",
+    description: "Enjoy a true desert camel riding tour led by friendly Bedouin guides. Choose between 30 minutes ($10) or 1 full hour ($20). Includes hotel pickup and Bedouin tea.",
     images: [
-      "/images/real/camel-riding-hero.jpg",
-      "/images/real/camel-caravan.jpg"
+      "/images/safari/camel/camel-caravan.webp",
+      "/images/real/camel-riding-hero.jpg"
     ],
     duration: "2 - 3 Hours",
     location: "Sinai Desert, Sharm El Sheikh",
@@ -1519,9 +1519,9 @@ export const getLocalizedExperience = (experience, lang = 'en') => {
     },
     "camel-riding": {
       ar: {
-        title: "قافلة الجمال الصحراوية البدوية",
+        title: "جولة ركوب الجمال في الصحراء",
         categoryLabel: "ركوب الجمال",
-        shortDescription: "تجربة قافلة الجمال البدوية الأصيلة عبر وديان سيناء — نصف ساعة (10$) أو ساعة كاملة (20$) للشخص. التوصيل من وإلى الفندق مجاناً.",
+        shortDescription: "استمتع بجولة ركوب الجمال الأصيلة عبر وديان سيناء — نصف ساعة (10$) أو ساعة كاملة (20$) للشخص. التوصيل من وإلى الفندق مجاناً.",
         duration: "2 - 3 ساعات",
         location: "صحراء سيناء، شرم الشيخ",
         availableTimes: ["07:00 صباحاً", "09:00 صباحاً", "04:30 مساءً (الغروب)", "05:30 مساءً (الغروب)"],

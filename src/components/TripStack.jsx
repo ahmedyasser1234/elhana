@@ -89,11 +89,12 @@ const ORDERED_TRIP_DEFINITIONS = [
   {
     slug: 'camel-riding',
     group: 'safari',
-    groupBadgeAr: 'قوافل الجمال البدوية بالغروب',
-    groupBadgeEn: 'Sunset Camel Caravan Ride',
-    groupBadgeIt: 'Carovana di Cammelli al Tramonto',
-    focus: 'center 45%',
-    image: '/images/real/camel-riding-hero.jpg'
+    groupBadgeAr: 'جولة ركوب الجمال في الصحراء',
+    groupBadgeEn: 'Desert Camel Riding Tour',
+    groupBadgeIt: 'Tour a Dorso di Cammello nel Deserto',
+    focus: 'center 35%',
+    image: '/images/safari/camel/camel-caravan.webp',
+    images: ['/images/safari/camel/camel-caravan.webp']
   },
 
   // ═══════════════════════════════════════════════════════════════

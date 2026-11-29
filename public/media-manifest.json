@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-28T15:29:46.085Z",
+  "generated": "2026-11-29T12:28:37.956Z",
   "items": [
     {
       "url": "/images/safari/atv/double/dinner/WhatsApp Image 2026-10-05 at 11.26.00 AM (1).jpeg",
@@ -660,6 +660,12 @@
       "name": "camel-caravan.jpg",
       "type": "image",
       "rel": "/images/safari/camel/camel-caravan.jpg"
+    },
+    {
+      "url": "/images/safari/camel/camel-caravan.webp",
+      "name": "camel-caravan.webp",
+      "type": "image",
+      "rel": "/images/safari/camel/camel-caravan.webp"
     },
     {
       "url": "/images/safari/camel/camel-riding-hero.jpg",
