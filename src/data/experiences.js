@@ -92,9 +92,10 @@ export const EXPERIENCES = [
     shortDescription: "Private candlelit Bedouin tent dinner for two in the Sinai desert under starlit skies with fresh BBQ and herbal tea.",
     description: "Experience the magic of the Sinai desert with an intimate private candlelight dinner for two. Relax inside a secluded, beautifully decorated Bedouin tent with soft carpets, cushions, flickering candle lanterns, fresh grilled charcoal BBQ, aromatic Bedouin herbal tea, and astronomy telescope stargazing.",
     images: [
-      "/images/romantic/romantic-bedouin-candlelight-dinner.jpg",
-      "/images/safari/bedouin/vip/IMG-20260722-WA0354.jpg",
-      "/images/real/IMG-20260722-WA0352.jpg"
+      "/images/safari/bedouin/bedouin-couple-traditional-costume.webp",
+      "/images/safari/bedouin/bedouin-dinner-stage-show.webp",
+      "/images/safari/bedouin/bedouin-desert-fire-show.webp",
+      "/images/safari/bedouin/bedouin-night-henna-lady.webp"
     ],
     duration: "4 Hours",
     location: "Sinai Desert Valley, Sharm El Sheikh",

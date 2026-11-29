@@ -117,7 +117,8 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeEn: 'Romantic Bedouin Dinner',
     groupBadgeIt: 'Cena Beduina Romantica',
     focus: 'center 45%',
-    image: '/images/romantic/romantic-bedouin-candlelight-dinner.jpg'
+    image: '/images/safari/bedouin/bedouin-couple-traditional-costume.webp',
+    images: ['/images/safari/bedouin/bedouin-couple-traditional-costume.webp']
   },
   {
     slug: 'marry-me-proposal-desert',
