@@ -133,9 +133,9 @@ export const EXPERIENCES = [
     shortDescription: "Breathtaking marriage proposal setup in Sinai desert with giant illuminated 'MARRY ME' letters, flame torches, and fireworks.",
     description: "Propose amidst the dramatic beauty of the Sinai mountains! Features giant illuminated 'MARRY ME' marquee letters on golden desert sand, red carpet aisle lined with rose petals and Bedouin flame torches, sparkler pyrotechnics, private VIP tent lounge, celebration cake, and full HD photo & drone video shoot.",
     images: [
-      "/images/romantic/marry-me-proposal-desert.jpg",
-      "/images/romantic/romantic-bedouin-candlelight-dinner.jpg",
-      "/images/safari/bedouin/vip/IMG-20260722-WA0354.jpg"
+      "/images/romantic/marry-me-proposal-desert.webp",
+      "/images/romantic/romantic-bedouin-candlelight-dinner.webp",
+      "/images/safari/bedouin/bedouin-couple-traditional-costume.webp"
     ],
     duration: "3.5 Hours",
     location: "Sinai Desert Mountains, Sharm El Sheikh",
