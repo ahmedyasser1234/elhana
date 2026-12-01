@@ -126,7 +126,7 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeAr: 'باقة طلب الزواج VIP في الصحراء',
     groupBadgeEn: 'Desert VIP Proposal Package',
     groupBadgeIt: 'Proposta di Matrimonio VIP nel Deserto',
-    focus: 'center 45%',
+    focus: 'center 35%',
     image: '/images/romantic/marry-me-proposal-desert.webp',
     images: ['/images/romantic/marry-me-proposal-desert.webp']
   },
