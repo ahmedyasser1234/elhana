@@ -9,7 +9,7 @@ import { useCurrency } from '../../context/CurrencyContext';
 
 // Safari categories go to their dedicated pages (with sub-tabs & booking widget)
 const CATEGORY_PAGE_MAP = {
-  atv: '/atv-tours',
+  atv: '/safari',
   buggy: '/buggy-tours',
   bedouin: '/bedouin-experience',
   camel: '/camel-riding',

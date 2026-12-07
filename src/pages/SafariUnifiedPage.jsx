@@ -271,12 +271,18 @@ export const SafariUnifiedPage = ({ defaultTab = 'atv' }) => {
   const { formatPrice } = useCurrency();
   const [searchParams, setSearchParams] = useSearchParams();
 
+  const getDefaultOption = (tab) => {
+    if (tab === 'buggy') return '2seater';
+    if (tab === 'atv') return 'single';
+    return 'standard';
+  };
+
   // Active Main Tab: atv | buggy | bedouin
   const initialTab = searchParams.get('tab') || defaultTab;
   const [activeTab, setActiveTab] = useState(initialTab);
 
   // Active Sub-Tab per category (single/double for atv, 2seater/4seater/polaris1000 for buggy, standard/vip for bedouin)
-  const initialSubTab = searchParams.get('option') || (initialTab === 'buggy' ? '2seater' : initialTab === 'bedouin' ? 'standard' : 'single');
+  const initialSubTab = searchParams.get('option') || getDefaultOption(initialTab);
   const [activeSubTab, setActiveSubTab] = useState(initialSubTab);
 
   // Gallery Active Image Index
@@ -294,10 +300,17 @@ export const SafariUnifiedPage = ({ defaultTab = 'atv' }) => {
 
   useEffect(() => {
     const tabParam = searchParams.get('tab');
+    const optionParam = searchParams.get('option');
     if (tabParam && ['atv', 'buggy', 'bedouin', 'camel', 'horse'].includes(tabParam)) {
       setActiveTab(tabParam);
+      setActiveSubTab(optionParam || getDefaultOption(tabParam));
+      setActiveGalleryIdx(0);
+    } else if (defaultTab) {
+      setActiveTab(defaultTab);
+      setActiveSubTab(optionParam || getDefaultOption(defaultTab));
+      setActiveGalleryIdx(0);
     }
-  }, [searchParams]);
+  }, [searchParams, defaultTab]);
 
   // Main Category Tab Config
   const tabConfig = {
@@ -567,11 +580,7 @@ export const SafariUnifiedPage = ({ defaultTab = 'atv' }) => {
   const handleTabChange = (newTab) => {
     setActiveTab(newTab);
     setActiveGalleryIdx(0);
-    let defaultSub = 'single';
-    if (newTab === 'buggy') defaultSub = '2seater';
-    if (newTab === 'bedouin') defaultSub = 'standard';
-    if (newTab === 'camel') defaultSub = 'standard';
-    if (newTab === 'horse') defaultSub = 'standard';
+    const defaultSub = getDefaultOption(newTab);
     setActiveSubTab(defaultSub);
     setSearchParams({ tab: newTab, option: defaultSub });
   };

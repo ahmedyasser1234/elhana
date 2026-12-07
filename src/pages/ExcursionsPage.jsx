@@ -270,12 +270,19 @@ export const ExcursionsPage = ({ defaultTab = 'dahab' }) => {
   const { formatPrice } = useCurrency();
   const [searchParams, setSearchParams] = useSearchParams();
 
+  const getDefaultOption = (tab) => {
+    if (tab === 'catherine') return 'sunrise_hike';
+    if (tab === 'taba') return 'fjord_castle';
+    if (tab === 'nuweiba') return 'wishwashi';
+    return 'standard';
+  };
+
   // Active Destination Tab: dahab | catherine | taba | nuweiba
   const initialTab = searchParams.get('tab') || defaultTab;
   const [activeTab, setActiveTab] = useState(initialTab);
 
   // Active Sub-Tab per destination
-  const initialSubTab = searchParams.get('option') || (initialTab === 'catherine' ? 'sunrise_hike' : 'standard');
+  const initialSubTab = searchParams.get('option') || getDefaultOption(initialTab);
   const [activeSubTab, setActiveSubTab] = useState(initialSubTab);
 
   // Lightbox Modal state
@@ -291,10 +298,17 @@ export const ExcursionsPage = ({ defaultTab = 'dahab' }) => {
 
   useEffect(() => {
     const tabParam = searchParams.get('tab');
+    const optionParam = searchParams.get('option');
     if (tabParam && ['dahab', 'catherine', 'taba', 'nuweiba'].includes(tabParam)) {
       setActiveTab(tabParam);
+      setActiveSubTab(optionParam || getDefaultOption(tabParam));
+      setActiveGalleryIdx(0);
+    } else if (defaultTab) {
+      setActiveTab(defaultTab);
+      setActiveSubTab(optionParam || getDefaultOption(defaultTab));
+      setActiveGalleryIdx(0);
     }
-  }, [searchParams]);
+  }, [searchParams, defaultTab]);
 
   // Main Category Tab Config
   const tabConfig = {
@@ -539,7 +553,7 @@ export const ExcursionsPage = ({ defaultTab = 'dahab' }) => {
   const handleTabChange = (newTab) => {
     setActiveTab(newTab);
     setActiveGalleryIdx(0);
-    const defaultSub = newTab === 'catherine' ? 'sunrise_hike' : (newTab === 'taba' ? 'fjord_castle' : (newTab === 'nuweiba' ? 'wishwashi' : 'standard'));
+    const defaultSub = getDefaultOption(newTab);
     setActiveSubTab(defaultSub);
     setSearchParams({ tab: newTab, option: defaultSub });
   };

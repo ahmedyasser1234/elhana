@@ -35,6 +35,7 @@ const ORDERED_TRIP_DEFINITIONS = [
   {
     slug: 'atv-quad-bike-safari',
     group: 'safari',
+    href: '/safari',
     groupBadgeAr: 'سفاري البيتش باجي في الصحراء',
     groupBadgeEn: 'Sinai Desert Quad Safari',
     groupBadgeIt: 'Safari in Quad nel Deserto',
@@ -50,6 +51,7 @@ const ORDERED_TRIP_DEFINITIONS = [
   {
     slug: 'dune-buggy-adventure',
     group: 'safari',
+    href: '/buggy-tours',
     groupBadgeAr: 'سفاري الكار باجي في الجبال',
     groupBadgeEn: 'Polaris Dune Buggy Safari',
     groupBadgeIt: 'Avventura in Dune Buggy Polaris',
@@ -65,6 +67,7 @@ const ORDERED_TRIP_DEFINITIONS = [
   {
     slug: 'luxury-polaris-canam-buggy-safari',
     group: 'safari',
+    href: '/buggy-tours?tab=buggy&option=polaris1000',
     groupBadgeAr: 'سفاري بولاريس وكان-آم توربو VIP',
     groupBadgeEn: 'Can-Am & Polaris Turbo VIP',
     groupBadgeIt: 'Safari Can-Am & Polaris VIP',
@@ -99,6 +102,7 @@ const ORDERED_TRIP_DEFINITIONS = [
   {
     slug: 'authentic-bedouin-experience-dinner',
     group: 'safari',
+    href: '/bedouin-experience',
     groupBadgeAr: 'سهرة وعشاء بدوي ورصد النجوم',
     groupBadgeEn: 'Bedouin Dinner & Stargazing',
     groupBadgeIt: 'Cena Beduina & Stelle',
@@ -114,6 +118,7 @@ const ORDERED_TRIP_DEFINITIONS = [
   {
     slug: 'camel-riding',
     group: 'safari',
+    href: '/camel-riding',
     groupBadgeAr: 'جولة ركوب الجمال في الصحراء',
     groupBadgeEn: 'Desert Camel Riding Tour',
     groupBadgeIt: 'Tour a Dorso di Cammello nel Deserto',
@@ -132,6 +137,7 @@ const ORDERED_TRIP_DEFINITIONS = [
   {
     slug: 'horse-riding',
     group: 'safari',
+    href: '/horse-riding',
     groupBadgeAr: 'ركوب الخيل العربي الأصيل',
     groupBadgeEn: 'Arabian Horseback Riding',
     groupBadgeIt: 'Passeggiata a Cavallo nel Deserto',
@@ -146,6 +152,7 @@ const ORDERED_TRIP_DEFINITIONS = [
   {
     slug: 'romantic-bedouin-candlelight-dinner',
     group: 'safari',
+    href: '/bedouin-experience?tab=bedouin&option=romantic',
     groupBadgeAr: 'عشاء رومانسي بالخيمة البدوية',
     groupBadgeEn: 'Romantic Bedouin Dinner',
     groupBadgeIt: 'Cena Beduina Romantica',
@@ -161,6 +168,7 @@ const ORDERED_TRIP_DEFINITIONS = [
   {
     slug: 'marry-me-proposal-desert',
     group: 'safari',
+    href: '/bedouin-experience?tab=bedouin&option=proposal',
     groupBadgeAr: 'باقة طلب الزواج VIP في الصحراء',
     groupBadgeEn: 'Desert VIP Proposal Package',
     groupBadgeIt: 'Proposta di Matrimonio VIP nel Deserto',
@@ -180,6 +188,7 @@ const ORDERED_TRIP_DEFINITIONS = [
   {
     slug: 'vip-yacht-ras-mohammed-white-island',
     group: 'sea',
+    href: '/yacht-trips',
     groupBadgeAr: 'يخوت ملكية VIP لرأس محمد',
     groupBadgeEn: 'VIP Luxury Yacht & White Island',
     groupBadgeIt: 'Crociera Yacht VIP & Isola Bianca',
@@ -195,6 +204,7 @@ const ORDERED_TRIP_DEFINITIONS = [
   {
     slug: 'introductory-scuba-diving-red-sea',
     group: 'sea',
+    href: '/diving',
     groupBadgeAr: 'غوص استكشافي بالأسطوانة PADI',
     groupBadgeEn: 'Red Sea Scuba Diving & Reefs',
     groupBadgeIt: 'Battesimo del Mare & Barriere PADI',
@@ -210,6 +220,7 @@ const ORDERED_TRIP_DEFINITIONS = [
   {
     slug: 'tiran-island-snorkeling-boat-trip',
     group: 'sea',
+    href: '/snorkeling',
     groupBadgeAr: 'رحلة يخت وسنوركلينج جزيرة تيران',
     groupBadgeEn: 'Tiran Island Snorkeling Cruise',
     groupBadgeIt: 'Snorkeling e Yacht Isola di Tiran',
@@ -229,6 +240,7 @@ const ORDERED_TRIP_DEFINITIONS = [
   {
     slug: 'red-sea-parasailing-adventure',
     group: 'sea',
+    href: '/parasailing',
     groupBadgeAr: 'باراشوت الألعاب المائية بشرم',
     groupBadgeEn: 'Red Sea Parasailing Flight',
     groupBadgeIt: 'Volo in Paracadute a Sharm',
@@ -243,6 +255,7 @@ const ORDERED_TRIP_DEFINITIONS = [
   {
     slug: 'banana-boat-tube-water-fun',
     group: 'sea',
+    href: '/banana-boat',
     groupBadgeAr: 'ألعاب البانانا بوت والتيوب المائية',
     groupBadgeEn: 'Banana Boat & Water Tube Ride',
     groupBadgeIt: 'Banana Boat & Sport Acquatici',
@@ -257,6 +270,7 @@ const ORDERED_TRIP_DEFINITIONS = [
   {
     slug: 'dolphin-swim-show-experience',
     group: 'sea',
+    href: '/dolphin-experience',
     groupBadgeAr: 'عرض ودولفين شو والسباحة معها',
     groupBadgeEn: 'Dolphin Show & Swim Experience',
     groupBadgeIt: 'Spettacolo e Nuoto con i Delfini',
@@ -275,6 +289,7 @@ const ORDERED_TRIP_DEFINITIONS = [
   {
     slug: 'marry-me-proposal-yacht',
     group: 'sea',
+    href: '/yacht-trips?tab=yacht&option=marry_me',
     groupBadgeAr: 'باقة طلب الزواج VIP على اليخت',
     groupBadgeEn: 'VIP Yacht Proposal Package',
     groupBadgeIt: 'Proposta di Matrimonio VIP su Yacht',
@@ -334,6 +349,7 @@ const ORDERED_TRIP_DEFINITIONS = [
   {
     slug: 'dahab-blue-hole-canyon-trip',
     group: 'outside-sharm',
+    href: '/excursions?tab=dahab',
     groupBadgeAr: 'جولة دهب وبلو هول والوادي الملون',
     groupBadgeEn: 'Dahab & Blue Hole Canyon Tour',
     groupBadgeIt: 'Escursione Dahab, Blue Hole e Canyon',
@@ -349,6 +365,7 @@ const ORDERED_TRIP_DEFINITIONS = [
   {
     slug: 'st-catherine-mount-sinai-trip',
     group: 'outside-sharm',
+    href: '/excursions?tab=catherine',
     groupBadgeAr: 'شروق جبل موسى ودير سانت كاترين',
     groupBadgeEn: 'Mount Sinai Sunrise & Monastery',
     groupBadgeIt: 'Alba Monte Sinai & Monastero di Santa Caterina',
@@ -364,6 +381,7 @@ const ORDERED_TRIP_DEFINITIONS = [
   {
     slug: 'nuweiba-wishwashi-canyon-safari',
     group: 'outside-sharm',
+    href: '/excursions?tab=nuweiba',
     groupBadgeAr: 'مغامرة وادي الوشواشي في نويبع',
     groupBadgeEn: 'Nuweiba Wishwashi Canyon Safari',
     groupBadgeIt: 'Avventura Canyon Wishwashi a Nuweiba',
@@ -383,6 +401,7 @@ const ORDERED_TRIP_DEFINITIONS = [
   {
     slug: 'taba-fjord-bay-castle-tour',
     group: 'outside-sharm',
+    href: '/excursions?tab=taba',
     groupBadgeAr: 'فيورد طابا وقلعة صلاح الدين',
     groupBadgeEn: 'Taba Fjord Bay & Castle',
     groupBadgeIt: 'Fiordo di Taba & Fortezza di Salah El Din',
@@ -417,7 +436,7 @@ const ORDERED_TRIP_DEFINITIONS = [
     subtitleIt: 'Yacht privato di lusso per te e la tua famiglia con equipaggio professionale, attrezzatura snorkeling e buffet di pesce aperto.',
     startingPrice: 220,
     rating: 5.0,
-    href: '/experiences?category=sea'
+    href: '/yacht-trips?tab=yacht&option=vip_private'
   },
   {
     slug: 'custom-vip-adventure',
@@ -667,7 +686,7 @@ export default function TripStack({ startIndex = 2, trips: customTrips }) {
         images: item.images && item.images.length > 0
           ? item.images
           : (found.images && found.images.length > 0 ? found.images : [tripImage]),
-        href: `/experience/${found.slug}`,
+        href: item.href || `/experience/${found.slug}`,
         focus: item.focus || 'center 45%',
         rating: localized.rating || 4.9,
         startingPrice: localized.startingPrice || 25,
