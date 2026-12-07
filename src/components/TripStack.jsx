@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -42,7 +42,9 @@ const ORDERED_TRIP_DEFINITIONS = [
     image: '/images/safari/atv/double/WhatsApp Image 2026-12-06 at 7.38.54 AM (1).jpeg',
     images: [
       '/images/safari/atv/double/WhatsApp Image 2026-12-06 at 7.38.54 AM (1).jpeg',
-      '/images/safari/atv/single/WhatsApp Image 2026-12-06 at 7.38.54 AM.jpeg'
+      '/images/safari/atv/single/WhatsApp Image 2026-12-06 at 7.38.54 AM.jpeg',
+      '/images/real/user-atv-combined.webp',
+      '/images/real/user-atv-safari.webp'
     ]
   },
   {
@@ -56,7 +58,8 @@ const ORDERED_TRIP_DEFINITIONS = [
     images: [
       '/images/safari/buggy/2seater/WhatsApp Image 2026-12-05 at 1.54.47 PM (2).jpeg',
       '/images/safari/buggy/4seater/WhatsApp Image 2026-12-05 at 1.54.29 PM.jpeg',
-      '/images/safari/buggy/4seater/WhatsApp Image 2026-12-05 at 1.54.28 PM (1).jpeg'
+      '/images/safari/buggy/4seater/WhatsApp Image 2026-12-05 at 1.54.28 PM (1).jpeg',
+      '/images/safari/buggy/4seater/WhatsApp Image 2026-12-05 at 1.54.27 PM.jpeg'
     ]
   },
   {
@@ -67,7 +70,12 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeIt: 'Safari Can-Am & Polaris VIP',
     focus: 'center 68%',
     image: '/images/safari/buggy/polaris1000/WhatsApp Image 2026-12-05 at 1.54.46 PM (2).jpeg',
-    images: ['/images/safari/buggy/polaris1000/WhatsApp Image 2026-12-05 at 1.54.46 PM (2).jpeg']
+    images: [
+      '/images/safari/buggy/polaris1000/WhatsApp Image 2026-12-05 at 1.54.46 PM (2).jpeg',
+      '/images/safari/buggy/polaris1000/WhatsApp Image 2026-12-05 at 1.54.43 PM.jpeg',
+      '/images/safari/buggy/polaris1000/WhatsApp Image 2026-12-05 at 1.54.44 PM.jpeg',
+      '/images/real/user-luxury-buggy-combined.webp'
+    ]
   },
 
   // ═══════════════════════════════════════════════════════════════
@@ -81,7 +89,12 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeIt: 'Super Safari Combo Completo',
     focus: 'center 45%',
     image: '/images/safari/super-safari-combo-hero.webp',
-    images: ['/images/safari/super-safari-combo-hero.webp']
+    images: [
+      '/images/safari/super-safari-combo-hero.webp',
+      '/images/real/polaris-buggy-family.webp',
+      '/images/real/user-atv-safari.webp',
+      '/images/safari/camel/camel-riding-hero.webp'
+    ]
   },
   {
     slug: 'authentic-bedouin-experience-dinner',
@@ -91,7 +104,12 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeIt: 'Cena Beduina & Stelle',
     focus: 'center 40%',
     image: '/images/safari/bedouin/bedouin-night-henna-lady.webp',
-    images: ['/images/safari/bedouin/bedouin-night-henna-lady.webp']
+    images: [
+      '/images/safari/bedouin/bedouin-night-henna-lady.webp',
+      '/images/safari/bedouin/bedouin-dinner-stage-show.webp',
+      '/images/safari/bedouin/bedouin-desert-fire-show.webp',
+      '/images/safari/bedouin/bedouin-vip-traditional-attire.webp'
+    ]
   },
   {
     slug: 'camel-riding',
@@ -101,7 +119,11 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeIt: 'Tour a Dorso di Cammello nel Deserto',
     focus: 'center 35%',
     image: '/images/safari/camel/camel-caravan.webp',
-    images: ['/images/safari/camel/camel-caravan.webp']
+    images: [
+      '/images/safari/camel/camel-caravan.webp',
+      '/images/safari/camel/camel-riding-hero.webp',
+      '/images/excursions/dahab/dahab-canyon-camels.jpg'
+    ]
   },
 
   // ═══════════════════════════════════════════════════════════════
@@ -115,7 +137,11 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeIt: 'Passeggiata a Cavallo nel Deserto',
     focus: 'center 45%',
     image: '/images/safari/horse/horse-riding-hero.webp',
-    images: ['/images/safari/horse/horse-riding-hero.webp']
+    images: [
+      '/images/safari/horse/horse-riding-hero.webp',
+      '/images/destinations/south-sinai-desert.jpg',
+      '/images/safari/camel/camel-riding-hero.webp'
+    ]
   },
   {
     slug: 'romantic-bedouin-candlelight-dinner',
@@ -125,7 +151,12 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeIt: 'Cena Beduina Romantica',
     focus: 'center 45%',
     image: '/images/safari/bedouin/bedouin-couple-traditional-costume.webp',
-    images: ['/images/safari/bedouin/bedouin-couple-traditional-costume.webp']
+    images: [
+      '/images/safari/bedouin/bedouin-couple-traditional-costume.webp',
+      '/images/romantic/romantic-bedouin-candlelight-dinner.webp',
+      '/images/safari/bedouin/bedouin-dinner-stage-show.webp',
+      '/images/safari/bedouin/bedouin-desert-fire-show.webp'
+    ]
   },
   {
     slug: 'marry-me-proposal-desert',
@@ -135,7 +166,12 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeIt: 'Proposta di Matrimonio VIP nel Deserto',
     focus: 'center 35%',
     image: '/images/romantic/marry-me-proposal-desert.webp',
-    images: ['/images/romantic/marry-me-proposal-desert.webp']
+    images: [
+      '/images/romantic/marry-me-proposal-desert.webp',
+      '/images/romantic/WhatsApp Image 2026-12-05 at 1.54.40 PM.jpeg',
+      '/images/romantic/WhatsApp Image 2026-12-05 at 1.54.36 PM.jpeg',
+      '/images/romantic/romantic-bedouin-candlelight-dinner.webp'
+    ]
   },
 
   // ═══════════════════════════════════════════════════════════════
@@ -148,7 +184,13 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeEn: 'VIP Luxury Yacht & White Island',
     groupBadgeIt: 'Crociera Yacht VIP & Isola Bianca',
     focus: 'center 45%',
-    image: '/images/sea/ras-mohammed-luxury-yacht.webp'
+    image: '/images/sea/ras-mohammed-luxury-yacht.webp',
+    images: [
+      '/images/sea/ras-mohammed-luxury-yacht.webp',
+      '/images/sea/white-island-sandbar.jpg',
+      '/images/sea/yacht-sea-jump-fun.jpg',
+      '/images/sea/yacht-buffet-lunch.jpg'
+    ]
   },
   {
     slug: 'introductory-scuba-diving-red-sea',
@@ -157,7 +199,13 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeEn: 'Red Sea Scuba Diving & Reefs',
     groupBadgeIt: 'Battesimo del Mare & Barriere PADI',
     focus: 'center 35%',
-    image: '/images/sea/scuba-diving-intro.jpg'
+    image: '/images/sea/scuba-diving-intro.jpg',
+    images: [
+      '/images/sea/scuba-diving-intro.jpg',
+      '/images/sea/snorkeling-ras-mohammed-reef.jpg',
+      '/images/sea/yacht-sea-jump-fun.jpg',
+      '/images/sea/ras-mohammed-luxury-yacht.webp'
+    ]
   },
   {
     slug: 'tiran-island-snorkeling-boat-trip',
@@ -166,7 +214,13 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeEn: 'Tiran Island Snorkeling Cruise',
     groupBadgeIt: 'Snorkeling e Yacht Isola di Tiran',
     focus: 'center 40%',
-    image: '/images/sea/snorkeling-ras-mohammed-reef.jpg'
+    image: '/images/sea/snorkeling-ras-mohammed-reef.jpg',
+    images: [
+      '/images/sea/snorkeling-ras-mohammed-reef.jpg',
+      '/images/destinations/tiran-island.jpg',
+      '/images/sea/white-island-sandbar.jpg',
+      '/images/sea/ras-mohammed-luxury-yacht.webp'
+    ]
   },
 
   // ═══════════════════════════════════════════════════════════════
@@ -179,7 +233,12 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeEn: 'Red Sea Parasailing Flight',
     groupBadgeIt: 'Volo in Paracadute a Sharm',
     focus: 'center 40%',
-    image: '/images/sea/parasailing-sharm-flight.jpg'
+    image: '/images/sea/parasailing-sharm-flight.jpg',
+    images: [
+      '/images/sea/parasailing-sharm-flight.jpg',
+      '/images/destinations/naama-bay.jpg',
+      '/images/sea/yacht-sea-jump-fun.jpg'
+    ]
   },
   {
     slug: 'banana-boat-tube-water-fun',
@@ -188,7 +247,12 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeEn: 'Banana Boat & Water Tube Ride',
     groupBadgeIt: 'Banana Boat & Sport Acquatici',
     focus: 'center 45%',
-    image: '/images/sea/banana-boat-water-ride.jpg'
+    image: '/images/sea/banana-boat-water-ride.jpg',
+    images: [
+      '/images/sea/banana-boat-water-ride.jpg',
+      '/images/sea/yacht-sea-jump-fun.jpg',
+      '/images/destinations/nabq-bay.jpg'
+    ]
   },
   {
     slug: 'dolphin-swim-show-experience',
@@ -197,7 +261,12 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeEn: 'Dolphin Show & Swim Experience',
     groupBadgeIt: 'Spettacolo e Nuoto con i Delfini',
     focus: 'center 40%',
-    image: '/images/sea/dolphin-show-sharm.jpg'
+    image: '/images/sea/dolphin-show-sharm.jpg',
+    images: [
+      '/images/sea/dolphin-show-sharm.jpg',
+      '/images/sea/dolphin-swim-fun.jpg',
+      '/images/destinations/hadaba-ras-um-sid.jpg'
+    ]
   },
 
   // ═══════════════════════════════════════════════════════════════
@@ -210,7 +279,13 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeEn: 'VIP Yacht Proposal Package',
     groupBadgeIt: 'Proposta di Matrimonio VIP su Yacht',
     focus: 'center 45%',
-    image: '/images/romantic/marry-me-proposal-yacht.jpg'
+    image: '/images/romantic/marry-me-proposal-yacht.jpg',
+    images: [
+      '/images/romantic/marry-me-proposal-yacht.jpg',
+      '/images/romantic/romantic-yacht-dinner.jpg',
+      '/images/sea/ras-mohammed-luxury-yacht.webp',
+      '/images/sea/white-island-sandbar.jpg'
+    ]
   },
   {
     slug: 'ras-mohammed-land-bus-tour',
@@ -219,7 +294,13 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeEn: 'Ras Mohammed Overland Bus Tour',
     groupBadgeIt: 'Tour Parco Ras Mohammed via Terra',
     focus: 'center 45%',
-    image: '/images/excursions/ras-mohammed/ras-mohammed-gate-of-allah.jpg'
+    image: '/images/excursions/ras-mohammed/ras-mohammed-gate-of-allah.jpg',
+    images: [
+      '/images/excursions/ras-mohammed/ras-mohammed-gate-of-allah.jpg',
+      '/images/excursions/ras-mohammed/ras-mohammed-magic-lake.jpg',
+      '/images/destinations/ras-mohammed.jpg',
+      '/images/destinations/south-sinai-desert.jpg'
+    ]
   },
   {
     slug: 'vip-airport-transfers-sinai',
@@ -230,6 +311,12 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeIt: 'Trasferimenti Privati 24/7 Sud Sinai',
     focus: 'center 45%',
     image: '/images/transfers/vip-transfers-sharm.jpg',
+    images: [
+      '/images/transfers/vip-transfers-sharm.jpg',
+      '/images/transfers/corolla-sedan-sharm.jpg',
+      '/images/transfers/family-minivan-sharm.jpg',
+      '/images/transfers/hiace-van-sharm.jpg'
+    ],
     titleAr: 'انتقالات خاصة VIP بين مطار وفنادق شرم الشيخ وجنوب سيناء',
     titleEn: 'VIP Private Airport & South Sinai Hotel Transfers 24/7',
     titleIt: 'Trasferimenti Privati VIP Aeroporto e Hotel Sharm El Sheikh',
@@ -251,7 +338,13 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeEn: 'Dahab & Blue Hole Canyon Tour',
     groupBadgeIt: 'Escursione Dahab, Blue Hole e Canyon',
     focus: 'center 55%',
-    image: '/images/excursions/dahab/dahab-blue-hole-lagoon.jpg'
+    image: '/images/excursions/dahab/dahab-blue-hole-lagoon.jpg',
+    images: [
+      '/images/excursions/dahab/dahab-blue-hole-lagoon.jpg',
+      '/images/excursions/dahab/dahab-blue-hole.jpg',
+      '/images/excursions/dahab/dahab-canyon-camels.jpg',
+      '/images/excursions/dahab/dahab-seaside-lunch.jpg'
+    ]
   },
   {
     slug: 'st-catherine-mount-sinai-trip',
@@ -260,7 +353,13 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeEn: 'Mount Sinai Sunrise & Monastery',
     groupBadgeIt: 'Alba Monte Sinai & Monastero di Santa Caterina',
     focus: 'center 50%',
-    image: '/images/excursions/catherine/mount-sinai-sea-of-clouds.jpg'
+    image: '/images/excursions/catherine/mount-sinai-sea-of-clouds.jpg',
+    images: [
+      '/images/excursions/catherine/mount-sinai-sea-of-clouds.jpg',
+      '/images/excursions/catherine/mount-sinai-golden-sunrise.jpg',
+      '/images/excursions/catherine/mount-sinai-sunrise.jpg',
+      '/images/excursions/catherine/st-catherine-monastery.jpg'
+    ]
   },
   {
     slug: 'nuweiba-wishwashi-canyon-safari',
@@ -269,7 +368,13 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeEn: 'Nuweiba Wishwashi Canyon Safari',
     groupBadgeIt: 'Avventura Canyon Wishwashi a Nuweiba',
     focus: 'center 50%',
-    image: '/images/excursions/nuweiba/nuweiba-wishwashi-emerald.jpg'
+    image: '/images/excursions/nuweiba/nuweiba-wishwashi-emerald.jpg',
+    images: [
+      '/images/excursions/nuweiba/nuweiba-wishwashi-emerald.jpg',
+      '/images/excursions/nuweiba/nuweiba-wishwashi-canyon.jpg',
+      '/images/excursions/nuweiba/nuweiba-ras-shitan-bamboo.jpg',
+      '/images/excursions/nuweiba/nuweiba-ras-shitan-camp.png'
+    ]
   },
 
   // ═══════════════════════════════════════════════════════════════
@@ -282,7 +387,12 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeEn: 'Taba Fjord Bay & Castle',
     groupBadgeIt: 'Fiordo di Taba & Fortezza di Salah El Din',
     focus: 'center 50%',
-    image: '/images/excursions/taba/taba-fjord-bay-crystal.jpg'
+    image: '/images/excursions/taba/taba-fjord-bay-crystal.jpg',
+    images: [
+      '/images/excursions/taba/taba-fjord-bay-crystal.jpg',
+      '/images/excursions/taba/taba-fjord-bay.jpg',
+      '/images/excursions/taba/taba-pharaoh-island.jpg'
+    ]
   },
   {
     slug: 'vip-private-yacht-charter',
@@ -293,6 +403,12 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeIt: 'Noleggio Yacht VIP Esclusivo',
     focus: 'center 45%',
     image: '/images/sea/ras-mohammed-luxury-yacht.webp',
+    images: [
+      '/images/sea/ras-mohammed-luxury-yacht.webp',
+      '/images/sea/yacht-buffet-lunch.jpg',
+      '/images/sea/white-island-sandbar.jpg',
+      '/images/sea/yacht-sea-jump-fun.jpg'
+    ],
     titleAr: 'تأجير يخت سياحي ملكي خاص VIP لرأس محمد والجزيرة البيضاء',
     titleEn: 'Private VIP Luxury Yacht Charter to Ras Mohammed & White Island',
     titleIt: 'Noleggio Yacht Privato VIP per Ras Mohammed e Isola Bianca',
@@ -312,6 +428,12 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeIt: 'Itinerari VIP su Misura',
     focus: 'center 45%',
     image: '/images/real/polaris-buggy-family.webp',
+    images: [
+      '/images/real/polaris-buggy-family.webp',
+      '/images/safari/buggy/polaris1000/WhatsApp Image 2026-12-05 at 1.54.46 PM (2).jpeg',
+      '/images/sea/ras-mohammed-luxury-yacht.webp',
+      '/images/excursions/dahab/dahab-blue-hole-lagoon.jpg'
+    ],
     titleAr: 'برامج سياحية وجولات VIP مخصصة في شرم الشيخ وجنوب سيناء',
     titleEn: 'Custom Tailor-Made VIP Sinai Tours & Holiday Itineraries',
     titleIt: 'Programmi Turistici VIP su Misura a Sharm e nel Sinai',
@@ -329,36 +451,71 @@ const ORDERED_TRIP_DEFINITIONS = [
  * Fully edge-to-edge photography with zero empty space or bars.
  */
 function TripCard({ trip, total, index, isAr, isIt, formatPrice, t, ArrowIcon }) {
-  const cardImages = (trip.images && trip.images.length > 0) ? trip.images.slice(0, 4) : [trip.image];
+  const cardImages = useMemo(
+    () => (trip.images && trip.images.length > 0 ? trip.images.slice(0, 4) : [trip.image]),
+    [trip.images, trip.image]
+  );
   const [activeImgIdx, setActiveImgIdx] = useState(0);
-  const currentImg = cardImages[activeImgIdx] || trip.image;
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    if (cardImages.length <= 1 || isPaused) return;
+
+    const staggerDelay = (index % 3) * 600;
+    let intervalId;
+
+    const timeoutId = setTimeout(() => {
+      setActiveImgIdx((prev) => (prev + 1) % cardImages.length);
+      intervalId = setInterval(() => {
+        setActiveImgIdx((prev) => (prev + 1) % cardImages.length);
+      }, 3500);
+    }, 3500 + staggerDelay);
+
+    return () => {
+      clearTimeout(timeoutId);
+      if (intervalId) clearInterval(intervalId);
+    };
+  }, [cardImages.length, isPaused, index]);
+
+  const safeActiveIdx = activeImgIdx < cardImages.length ? activeImgIdx : 0;
 
   return (
-    <div className="w-full max-w-[360px] lg:max-w-[400px] xl:max-w-[430px] bg-white rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl shadow-slate-900/8 border border-slate-200/90 flex flex-col justify-between transition-all duration-300 hover:shadow-2xl hover:border-slate-300 max-h-[calc(100svh-var(--header-h)-1.5rem)] group/card">
-      {/* High-Resolution Photo Bay - Edge-to-Edge with Zero Empty Space */}
+    <div
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      className="w-full max-w-[360px] lg:max-w-[400px] xl:max-w-[430px] bg-white rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl shadow-slate-900/8 border border-slate-200/90 flex flex-col justify-between transition-all duration-300 hover:shadow-2xl hover:border-slate-300 max-h-[calc(100svh-var(--header-h)-1.5rem)] group/card"
+    >
+      {/* High-Resolution Photo Bay - Edge-to-Edge with Smooth Auto-Cycling Crossfade */}
       <div className="relative h-48 sm:h-54 md:h-48 lg:h-54 xl:h-58 w-full overflow-hidden bg-slate-100 group shrink-0">
-        <picture className="w-full h-full">
-          {/\.(jpg|png)$/i.test(currentImg) && (
-            <source srcSet={encodeURI(toWebp(currentImg))} type="image/webp" />
-          )}
-          <img
-            src={currentImg}
-            alt={trip.title}
-            loading="lazy"
-            decoding="async"
-            onError={(e) => {
-              const fallback = '/images/real/user-atv-combined.webp';
-              if (e.currentTarget.src !== fallback && !e.currentTarget.src.endsWith(fallback)) {
-                e.currentTarget.src = fallback;
-              }
-            }}
-            className="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-105"
-            style={{ objectPosition: trip.focus || 'center 45%' }}
-          />
-        </picture>
+        {cardImages.map((imgSrc, i) => (
+          <picture
+            key={`${imgSrc}-${i}`}
+            className={`absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out ${
+              i === safeActiveIdx ? 'opacity-100 z-[1]' : 'opacity-0 z-0 pointer-events-none'
+            }`}
+          >
+            {/\.(jpg|png)$/i.test(imgSrc) && (
+              <source srcSet={encodeURI(toWebp(imgSrc))} type="image/webp" />
+            )}
+            <img
+              src={imgSrc}
+              alt={`${trip.title} ${i + 1}`}
+              loading={index < 3 && i === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              onError={(e) => {
+                const fallback = '/images/real/user-atv-combined.webp';
+                if (e.currentTarget.src !== fallback && !e.currentTarget.src.endsWith(fallback)) {
+                  e.currentTarget.src = fallback;
+                }
+              }}
+              className="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-105"
+              style={{ objectPosition: trip.focus || 'center 45%' }}
+            />
+          </picture>
+        ))}
 
         {/* Subtle Darkening Gradient for Badge & Image Contrast */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15 pointer-events-none" />
+        <div className="absolute inset-0 z-[2] bg-gradient-to-t from-black/55 via-transparent to-black/15 pointer-events-none" />
 
         {/* Top Floating Badge: Counter Only (Trip name moved to card title below) */}
         <div className="absolute top-3 start-3 pointer-events-none z-10">
@@ -380,7 +537,7 @@ function TripCard({ trip, total, index, isAr, isIt, formatPrice, t, ArrowIcon })
                   setActiveImgIdx(i);
                 }}
                 className={`transition-all rounded-full h-1.5 cursor-pointer ${
-                  activeImgIdx === i
+                  safeActiveIdx === i
                     ? 'w-5 bg-white shadow-md ring-1 ring-black/20'
                     : 'w-2 bg-white/70 hover:bg-white'
                 }`}
@@ -471,6 +628,7 @@ export default function TripStack({ startIndex = 2, trips: customTrips }) {
           categoryBadge: badgeTitle,
           group: item.group,
           image: item.image,
+          images: item.images && item.images.length > 0 ? item.images : [item.image],
           href: item.href,
           focus: item.focus || 'center 45%',
           rating: item.rating || 5.0,
@@ -506,7 +664,9 @@ export default function TripStack({ startIndex = 2, trips: customTrips }) {
         categoryBadge: badgeLabel,
         group: item.group,
         image: tripImage,
-        images: item.images || [tripImage],
+        images: item.images && item.images.length > 0
+          ? item.images
+          : (found.images && found.images.length > 0 ? found.images : [tripImage]),
         href: `/experience/${found.slug}`,
         focus: item.focus || 'center 45%',
         rating: localized.rating || 4.9,
