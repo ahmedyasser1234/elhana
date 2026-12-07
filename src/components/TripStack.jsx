@@ -38,9 +38,12 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeAr: 'سفاري البيتش باجي في الصحراء',
     groupBadgeEn: 'Sinai Desert Quad Safari',
     groupBadgeIt: 'Safari in Quad nel Deserto',
-    focus: 'center 45%',
-    image: '/images/real/user-atv-combined.webp',
-    images: ['/images/real/user-atv-combined.webp']
+    focus: 'center 50%',
+    image: '/images/safari/atv/double/WhatsApp Image 2026-12-06 at 7.38.54 AM (1).jpeg',
+    images: [
+      '/images/safari/atv/double/WhatsApp Image 2026-12-06 at 7.38.54 AM (1).jpeg',
+      '/images/safari/atv/single/WhatsApp Image 2026-12-06 at 7.38.54 AM.jpeg'
+    ]
   },
   {
     slug: 'dune-buggy-adventure',
@@ -335,7 +338,9 @@ function TripCard({ trip, total, index, isAr, isIt, formatPrice, t, ArrowIcon })
       {/* High-Resolution Photo Bay - Edge-to-Edge with Zero Empty Space */}
       <div className="relative h-48 sm:h-54 md:h-48 lg:h-54 xl:h-58 w-full overflow-hidden bg-slate-100 group shrink-0">
         <picture className="w-full h-full">
-          <source srcSet={toWebp(currentImg)} type="image/webp" />
+          {/\.(jpg|png)$/i.test(currentImg) && (
+            <source srcSet={encodeURI(toWebp(currentImg))} type="image/webp" />
+          )}
           <img
             src={currentImg}
             alt={trip.title}
