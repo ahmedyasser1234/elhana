@@ -48,9 +48,13 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeAr: 'سفاري الكار باجي في الجبال',
     groupBadgeEn: 'Polaris Dune Buggy Safari',
     groupBadgeIt: 'Avventura in Dune Buggy Polaris',
-    focus: 'center 45%',
-    image: '/images/real/user-buggy-combined.webp',
-    images: ['/images/real/user-buggy-combined.webp']
+    focus: 'center 65%',
+    image: '/images/safari/buggy/2seater/WhatsApp Image 2026-12-05 at 1.54.47 PM (2).jpeg',
+    images: [
+      '/images/safari/buggy/2seater/WhatsApp Image 2026-12-05 at 1.54.47 PM (2).jpeg',
+      '/images/safari/buggy/4seater/WhatsApp Image 2026-12-05 at 1.54.29 PM.jpeg',
+      '/images/safari/buggy/4seater/WhatsApp Image 2026-12-05 at 1.54.28 PM (1).jpeg'
+    ]
   },
   {
     slug: 'luxury-polaris-canam-buggy-safari',
@@ -58,9 +62,9 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeAr: 'سفاري بولاريس وكان-آم توربو VIP',
     groupBadgeEn: 'Can-Am & Polaris Turbo VIP',
     groupBadgeIt: 'Safari Can-Am & Polaris VIP',
-    focus: 'center 45%',
-    image: '/images/real/user-luxury-buggy-combined.webp',
-    images: ['/images/real/user-luxury-buggy-combined.webp']
+    focus: 'center 68%',
+    image: '/images/safari/buggy/polaris1000/WhatsApp Image 2026-12-05 at 1.54.46 PM (2).jpeg',
+    images: ['/images/safari/buggy/polaris1000/WhatsApp Image 2026-12-05 at 1.54.46 PM (2).jpeg']
   },
 
   // ═══════════════════════════════════════════════════════════════
