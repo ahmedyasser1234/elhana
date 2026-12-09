@@ -798,20 +798,25 @@ export const SafariUnifiedPage = ({ defaultTab = 'atv' }) => {
     ? (isAr ? 'احجز أفضل رحلات سفاري شرم الشيخ مع مجموعة الهنا: جولات بيتش باجي 250cc، كار باجي عائلي وبولاريس، ركوب الجمال، وعشاء بدوي فاخر في قلب وادي الماندال مع انتقالات الفندق مجاناً وبدون مقدم.' : 'Book top Sharm El Sheikh desert safaris with El Hana Group: 250cc ATV quads, family buggies, Polaris RZR, camel rides, and VIP Bedouin dinners with free hotel transfers.')
     : currentTabBase.heroSubtitle;
 
+  const mobileFocusClass =
+    activeTab === 'atv' || activeTab === 'buggy'
+      ? 'object-[76%_36%] sm:object-[50%_38%]'
+      : 'object-[55%_36%] sm:object-[50%_38%]';
+
   return (
-    <div className="pb-20 bg-[#FAF9F6] text-slate-900 min-h-screen overflow-x-hidden max-w-full">
+    <div className="-mt-[var(--header-h)] pb-20 bg-[#FAF9F6] text-slate-900 min-h-screen overflow-x-hidden max-w-full">
       <SEOHead
         title={pageTitle}
         description={pageDesc}
         canonicalUrl={canonicalUrl}
       />
 
-      {/* 1. Full-Bleed Cinematic Luxury Safari Hero Section */}
+      {/* 1. Full-Viewport Cinematic Luxury Safari Hero Section (Starts Behind Transparent Navbar) */}
       <section
         aria-label={currentTabInfo.heroTitle}
-        className="group relative w-full overflow-hidden bg-[#071120] text-white min-h-[340px] sm:min-h-[460px] md:min-h-[520px] lg:min-h-[580px] xl:min-h-[620px] flex flex-col rounded-b-[24px] sm:rounded-b-[32px] lg:rounded-b-[40px] border-b border-sky-200/15 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.28),0_10px_28px_-10px_rgba(2,132,199,0.12)]"
+        className="group relative w-full overflow-hidden bg-[#071120] text-white min-h-[100svh] flex flex-col shadow-[0_24px_60px_-15px_rgba(15,23,42,0.28)]"
       >
-        {/* Background Photography — Full-Bleed Edge-to-Edge with Cinematic Framing */}
+        {/* Background Photography — Full-Width & Full-Viewport Height */}
         <motion.div
           key={currentTabInfo.heroImage}
           initial={{ opacity: 0.92, scale: 1.03 }}
@@ -826,23 +831,23 @@ export const SafariUnifiedPage = ({ defaultTab = 'atv' }) => {
               e.target.onerror = null;
               e.target.src = '/images/real/atv-quad-hero.png';
             }}
-            className="w-full h-full object-cover object-[51%_32%] sm:object-[50%_38%] contrast-[1.04] saturate-[1.05] brightness-[0.97] transition-transform duration-[1200ms] ease-out group-hover:scale-[1.02]"
+            className={`w-full h-full object-cover ${mobileFocusClass} contrast-[1.04] saturate-[1.05] brightness-[0.97] transition-transform duration-[1200ms] ease-out group-hover:scale-[1.02]`}
           />
         </motion.div>
 
-        {/* Multi-Layer Atmospheric Scrim (Right-Darker in RTL for crisp Arabic legibility, Left-Clear to preserve riders & dunes) */}
+        {/* Multi-Layer Atmospheric Scrim (Protects Transparent Navbar at top + RTL right-side Arabic readability) */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             background: isAr
-              ? 'linear-gradient(270deg, rgba(4, 12, 24, 0.88) 0%, rgba(4, 12, 24, 0.62) 28%, rgba(4, 12, 24, 0.20) 56%, rgba(4, 12, 24, 0.03) 100%)'
-              : 'linear-gradient(90deg, rgba(4, 12, 24, 0.88) 0%, rgba(4, 12, 24, 0.62) 28%, rgba(4, 12, 24, 0.20) 56%, rgba(4, 12, 24, 0.03) 100%)'
+              ? 'linear-gradient(270deg, rgba(4, 12, 24, 0.86) 0%, rgba(4, 12, 24, 0.58) 28%, rgba(4, 12, 24, 0.18) 54%, rgba(4, 12, 24, 0.03) 100%)'
+              : 'linear-gradient(90deg, rgba(4, 12, 24, 0.86) 0%, rgba(4, 12, 24, 0.58) 28%, rgba(4, 12, 24, 0.18) 54%, rgba(4, 12, 24, 0.03) 100%)'
           }}
         />
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
-            background: 'linear-gradient(180deg, rgba(4, 12, 24, 0.30) 0%, rgba(4, 12, 24, 0.02) 28%, rgba(4, 12, 24, 0.14) 56%, rgba(4, 12, 24, 0.88) 100%)'
+            background: 'linear-gradient(180deg, rgba(4, 12, 24, 0.62) 0%, rgba(4, 12, 24, 0.32) 12%, rgba(4, 12, 24, 0.04) 28%, rgba(4, 12, 24, 0.12) 58%, rgba(4, 12, 24, 0.88) 100%)'
           }}
         />
         <div
@@ -854,8 +859,8 @@ export const SafariUnifiedPage = ({ defaultTab = 'atv' }) => {
           }}
         />
 
-        {/* Inner Content Aligned to Page Container */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-between py-5 sm:py-8 md:py-10 lg:py-11">
+        {/* Inner Content Aligned to Page Container (Padded Cleanly Below Transparent Navbar) */}
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-between pt-[calc(var(--header-h)+1.25rem)] sm:pt-[calc(var(--header-h)+1.75rem)] pb-20 sm:pb-12 lg:pb-14">
           {/* Top Floating Minimal Glass Breadcrumbs */}
           <div className="flex items-start justify-start">
             <Breadcrumbs

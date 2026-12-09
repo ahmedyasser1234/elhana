@@ -133,7 +133,44 @@ export const Navbar = () => {
   const isSeaActive = location.pathname.includes('sea') || location.pathname.includes('yacht') || location.pathname.includes('snorkeling') || location.pathname.includes('diving') || location.pathname.includes('parasailing') || location.pathname.includes('banana') || location.pathname.includes('dolphin');
   const isMoreActive = ['/gallery', '/airport-vip', '/transfers', '/about', '/contact'].includes(location.pathname);
   const isHome = location.pathname === '/';
-  const isTransparent = isHome && !scrolled;
+  const normalizedPath = location.pathname.replace(/\/+$/, '') || '/';
+  const isSafariHeroPage = [
+    '/safari',
+    '/atv-tours',
+    '/buggy-tours',
+    '/bedouin-experience',
+    '/it/safari',
+    '/it/atv-tours',
+    '/it/buggy-tours',
+    '/it/bedouin-experience',
+  ].includes(normalizedPath);
+  const isTransparent = (isHome || isSafariHeroPage) && !scrolled;
+  const isDarkHeroTransparent = isSafariHeroPage && !scrolled;
+
+  const getNavItemClass = (isActive, extra = '') => {
+    const base = `px-2 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-xs font-extrabold rounded-xl transition whitespace-nowrap ${extra}`.trim();
+    if (isActive) {
+      if (isDarkHeroTransparent) return `${base} text-[#0284C7] bg-white/95 shadow-sm border border-white/80`;
+      if (isTransparent) return `${base} text-[#0284C7] bg-white/90 shadow-xs border border-sky-100`;
+      return `${base} text-[#0284C7] bg-sky-50`;
+    }
+    if (isDarkHeroTransparent) {
+      return `${base} text-white/95 hover:text-white hover:bg-white/15 drop-shadow-[0_1px_6px_rgba(2,6,23,0.75)]`;
+    }
+    if (isTransparent) {
+      return `${base} text-slate-700 hover:text-[#0284C7] hover:bg-white/70`;
+    }
+    return `${base} text-slate-700 hover:text-[#0284C7] hover:bg-sky-50/60`;
+  };
+
+  const getChevronClass = (isOpen, isActive = false) =>
+    `w-3 h-3 transition-transform duration-200 ${
+      isOpen || (isActive && isDarkHeroTransparent)
+        ? `${isOpen ? 'rotate-180 ' : ''}text-[#0284C7]`
+        : isDarkHeroTransparent
+          ? 'text-white/80'
+          : 'text-slate-500'
+    }`;
 
   return (
     <>
@@ -151,7 +188,16 @@ export const Navbar = () => {
           <div className="flex items-center justify-between gap-4">
 
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-2.5 group shrink-0" title="El Hana Group" aria-label="El Hana Group Homepage">
+            <Link
+              to="/"
+              className={`flex items-center gap-2.5 group shrink-0 transition-all duration-300 ${
+                isDarkHeroTransparent
+                  ? 'bg-white/92 backdrop-blur-md px-2.5 sm:px-3 py-1 rounded-2xl shadow-md border border-white/80'
+                  : ''
+              }`}
+              title="El Hana Group"
+              aria-label="El Hana Group Homepage"
+            >
               <picture>
                 <source srcSet="/logo.webp" type="image/webp" />
                 <img
@@ -164,7 +210,9 @@ export const Navbar = () => {
                       e.currentTarget.src = '/logo.jpg';
                     }
                   }}
-                  className="h-11 sm:h-13 lg:h-14 w-auto max-w-[150px] sm:max-w-[180px] lg:max-w-[210px] object-contain group-hover:scale-105 transition duration-300 drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)]"
+                  className={`${
+                    isDarkHeroTransparent ? 'h-9 sm:h-11 lg:h-12' : 'h-11 sm:h-13 lg:h-14'
+                  } w-auto max-w-[150px] sm:max-w-[180px] lg:max-w-[210px] object-contain group-hover:scale-105 transition duration-300 drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)]`}
                 />
               </picture>
             </Link>
@@ -173,15 +221,7 @@ export const Navbar = () => {
             <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5">
               <Link
                 to="/"
-                className={`px-2 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-xs font-extrabold rounded-xl transition whitespace-nowrap ${
-                  location.pathname === '/'
-                    ? isTransparent
-                      ? 'text-[#0284C7] bg-white/90 shadow-xs border border-sky-100'
-                      : 'text-[#0284C7] bg-sky-50'
-                    : isTransparent
-                      ? 'text-slate-700 hover:text-[#0284C7] hover:bg-white/70'
-                      : 'text-slate-700 hover:text-[#0284C7] hover:bg-sky-50/60'
-                }`}
+                className={getNavItemClass(location.pathname === '/')}
               >
                 {t('nav.home')}
               </Link>
@@ -190,18 +230,10 @@ export const Navbar = () => {
               <div className="relative py-1" onMouseEnter={() => setSafariDropdown(true)} onMouseLeave={() => setSafariDropdown(false)}>
                 <Link
                   to="/safari"
-                  className={`px-2 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-xs font-extrabold rounded-xl flex items-center gap-1 transition whitespace-nowrap ${
-                    isSafariActive
-                      ? isTransparent
-                        ? 'text-[#0284C7] bg-white/90 shadow-xs border border-sky-100'
-                        : 'text-[#0284C7] bg-sky-50'
-                      : isTransparent
-                        ? 'text-slate-700 hover:text-[#0284C7] hover:bg-white/70'
-                        : 'text-slate-700 hover:text-[#0284C7] hover:bg-sky-50/60'
-                  }`}
+                  className={getNavItemClass(isSafariActive, 'flex items-center gap-1')}
                 >
                   <span>{t('nav.safari')}</span>
-                  <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${safariDropdown ? 'rotate-180 text-[#0284C7]' : 'text-slate-500'}`} />
+                  <ChevronDown className={getChevronClass(safariDropdown, isSafariActive)} />
                 </Link>
                 {safariDropdown && (
                   <div className={`absolute top-full pt-1.5 w-72 z-[1100] ${isAr ? 'right-0' : 'left-0'}`}>
@@ -224,18 +256,10 @@ export const Navbar = () => {
               <div className="relative py-1" onMouseEnter={() => setSeaDropdown(true)} onMouseLeave={() => setSeaDropdown(false)}>
                 <Link
                   to="/sea-trips"
-                  className={`px-2 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-xs font-extrabold rounded-xl flex items-center gap-1 transition whitespace-nowrap ${
-                    isSeaActive
-                      ? isTransparent
-                        ? 'text-[#0284C7] bg-white/90 shadow-xs border border-sky-100'
-                        : 'text-[#0284C7] bg-sky-50'
-                      : isTransparent
-                        ? 'text-slate-700 hover:text-[#0284C7] hover:bg-white/70'
-                        : 'text-slate-700 hover:text-[#0284C7] hover:bg-sky-50/60'
-                  }`}
+                  className={getNavItemClass(isSeaActive, 'flex items-center gap-1')}
                 >
                   <span>{t('nav.seaTrips')}</span>
-                  <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${seaDropdown ? 'rotate-180 text-[#0284C7]' : 'text-slate-500'}`} />
+                  <ChevronDown className={getChevronClass(seaDropdown, isSeaActive)} />
                 </Link>
                 {seaDropdown && (
                   <div className={`absolute top-full pt-1.5 w-72 z-[1100] ${isAr ? 'right-0' : 'left-0'}`}>
@@ -256,45 +280,21 @@ export const Navbar = () => {
 
               <Link
                 to="/excursions"
-                className={`px-2 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-xs font-extrabold rounded-xl transition whitespace-nowrap ${
-                  location.pathname === '/excursions'
-                    ? isTransparent
-                      ? 'text-[#0284C7] bg-white/90 shadow-xs border border-sky-100'
-                      : 'text-[#0284C7] bg-sky-50'
-                    : isTransparent
-                      ? 'text-slate-700 hover:text-[#0284C7] hover:bg-white/70'
-                      : 'text-slate-700 hover:text-[#0284C7] hover:bg-sky-50/60'
-                }`}
+                className={getNavItemClass(location.pathname === '/excursions')}
               >
                 <span>{isAr ? 'رحلات سيناء (دهب، كاترين، طابا، نويبع)' : 'Sinai Trips'}</span>
               </Link>
 
               <Link
                 to="/transfers"
-                className={`px-2 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-xs font-extrabold rounded-xl transition whitespace-nowrap ${
-                  location.pathname === '/transfers'
-                    ? isTransparent
-                      ? 'text-[#0284C7] bg-white/90 shadow-xs border border-sky-100'
-                      : 'text-[#0284C7] bg-sky-50'
-                    : isTransparent
-                      ? 'text-slate-700 hover:text-[#0284C7] hover:bg-white/70'
-                      : 'text-slate-700 hover:text-[#0284C7] hover:bg-sky-50/60'
-                }`}
+                className={getNavItemClass(location.pathname === '/transfers')}
               >
                 <span>{isAr ? 'الانتقالات' : 'Transfers'}</span>
               </Link>
 
               <Link
                 to="/experiences"
-                className={`hidden xl:inline-block px-2 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-xs font-extrabold rounded-xl transition whitespace-nowrap ${
-                  location.pathname === '/experiences'
-                    ? isTransparent
-                      ? 'text-[#0284C7] bg-white/90 shadow-xs border border-sky-100'
-                      : 'text-[#0284C7] bg-sky-50'
-                    : isTransparent
-                      ? 'text-slate-700 hover:text-[#0284C7] hover:bg-white/70'
-                      : 'text-slate-700 hover:text-[#0284C7] hover:bg-sky-50/60'
-                }`}
+                className={`hidden xl:inline-block ${getNavItemClass(location.pathname === '/experiences')}`}
               >
                 {t('nav.activities')}
               </Link>
@@ -302,18 +302,10 @@ export const Navbar = () => {
               {/* More Dropdown */}
               <div className="relative py-1" onMouseEnter={() => setMoreDropdown(true)} onMouseLeave={() => setMoreDropdown(false)}>
                 <button
-                  className={`px-2 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-xs font-extrabold rounded-xl flex items-center gap-1 transition whitespace-nowrap cursor-pointer ${
-                    isMoreActive
-                      ? isTransparent
-                        ? 'text-[#0284C7] bg-white/90 shadow-xs border border-sky-100'
-                        : 'text-[#0284C7] bg-sky-50'
-                      : isTransparent
-                        ? 'text-slate-700 hover:text-[#0284C7] hover:bg-white/70'
-                        : 'text-slate-700 hover:text-[#0284C7] hover:bg-sky-50/60'
-                  }`}
+                  className={getNavItemClass(isMoreActive, 'flex items-center gap-1 cursor-pointer')}
                 >
                   <span>{isAr ? 'المزيد' : 'More'}</span>
-                  <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${moreDropdown ? 'rotate-180 text-[#0284C7]' : 'text-slate-500'}`} />
+                  <ChevronDown className={getChevronClass(moreDropdown, isMoreActive)} />
                 </button>
                 {moreDropdown && (
                   <div className={`absolute top-full pt-1.5 w-64 z-[1100] ${isAr ? 'right-0' : 'left-0'}`}>
@@ -353,7 +345,11 @@ export const Navbar = () => {
               <button
                 onClick={() => setMobileMenuOpen(prev => !prev)}
                 className={`p-2 rounded-xl transition cursor-pointer ${
-                  isTransparent ? 'text-slate-800 hover:bg-white/60' : 'text-slate-800 hover:bg-slate-100'
+                  isDarkHeroTransparent
+                    ? 'text-white hover:bg-white/15 drop-shadow-[0_1px_6px_rgba(2,6,23,0.75)]'
+                    : isTransparent
+                      ? 'text-slate-800 hover:bg-white/60'
+                      : 'text-slate-800 hover:bg-slate-100'
                 }`}
                 aria-label="Toggle menu"
               >
