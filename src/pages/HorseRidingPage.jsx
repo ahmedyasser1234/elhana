@@ -13,9 +13,12 @@ import {
 } from 'lucide-react';
 
 const HORSE_IMAGES = [
-  '/images/safari/horse/horse-riding-hero.webp',
   '/images/real/horse-riding-hero.jpg',
-  '/images/safari/camel/camel-caravan.webp',
+  '/images/safari/horse/horse-safari-05.jpg',
+  '/images/safari/horse/horse-safari-01.jpg',
+  '/images/safari/horse/horse-safari-12.jpg',
+  '/images/safari/horse/horse-safari-08.jpg',
+  '/images/safari/horse/horse-safari-02.jpg',
 ];
 
 export const HorseRidingPage = () => {

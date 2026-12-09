@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T22:55:58.459Z",
+  "generated": "2026-12-09T19:34:02.903Z",
   "items": [
     {
       "url": "/images/safari/atv/double/dinner/WhatsApp Image 2026-10-05 at 11.26.00 AM (1).jpeg",
@@ -90,6 +90,30 @@
       "name": "WhatsApp Image 2026-12-06 at 7.38.54 AM (1).jpeg",
       "type": "image",
       "rel": "/images/safari/atv/double/WhatsApp Image 2026-12-06 at 7.38.54 AM (1).jpeg"
+    },
+    {
+      "url": "/images/safari/atv/single/943639507_17971118175249299_6536313039942650097_n.jpg",
+      "name": "943639507_17971118175249299_6536313039942650097_n.jpg",
+      "type": "image",
+      "rel": "/images/safari/atv/single/943639507_17971118175249299_6536313039942650097_n.jpg"
+    },
+    {
+      "url": "/images/safari/atv/single/945400182_17971118226249299_2422973383248823582_n.jpg",
+      "name": "945400182_17971118226249299_2422973383248823582_n.jpg",
+      "type": "image",
+      "rel": "/images/safari/atv/single/945400182_17971118226249299_2422973383248823582_n.jpg"
+    },
+    {
+      "url": "/images/safari/atv/single/945785966_17971118238249299_5127366436272609520_n.jpg",
+      "name": "945785966_17971118238249299_5127366436272609520_n.jpg",
+      "type": "image",
+      "rel": "/images/safari/atv/single/945785966_17971118238249299_5127366436272609520_n.jpg"
+    },
+    {
+      "url": "/images/safari/atv/single/946365207_17971118268249299_924076744300008061_n.jpg",
+      "name": "946365207_17971118268249299_924076744300008061_n.jpg",
+      "type": "image",
+      "rel": "/images/safari/atv/single/946365207_17971118268249299_924076744300008061_n.jpg"
     },
     {
       "url": "/images/safari/atv/single/dinner/dinner_atv_video_1.mp4",
@@ -818,10 +842,16 @@
       "rel": "/images/safari/buggy/polaris1000/WhatsApp Image 2026-12-05 at 1.54.46 PM.jpeg"
     },
     {
-      "url": "/images/safari/camel/camel-caravan.jpg",
-      "name": "camel-caravan.jpg",
+      "url": "/images/safari/camel/940431881_18436099885149811_2988698808516894851_n.jpg",
+      "name": "940431881_18436099885149811_2988698808516894851_n.jpg",
       "type": "image",
-      "rel": "/images/safari/camel/camel-caravan.jpg"
+      "rel": "/images/safari/camel/940431881_18436099885149811_2988698808516894851_n.jpg"
+    },
+    {
+      "url": "/images/safari/camel/945717482_17971118256249299_4882128247291051947_n.jpg",
+      "name": "945717482_17971118256249299_4882128247291051947_n.jpg",
+      "type": "image",
+      "rel": "/images/safari/camel/945717482_17971118256249299_4882128247291051947_n.jpg"
     },
     {
       "url": "/images/safari/camel/camel-caravan.webp",
@@ -830,28 +860,118 @@
       "rel": "/images/safari/camel/camel-caravan.webp"
     },
     {
-      "url": "/images/safari/camel/camel-riding-hero.jpg",
-      "name": "camel-riding-hero.jpg",
+      "url": "/images/safari/camel/camel-safari-01.webp",
+      "name": "camel-safari-01.webp",
       "type": "image",
-      "rel": "/images/safari/camel/camel-riding-hero.jpg"
+      "rel": "/images/safari/camel/camel-safari-01.webp"
     },
     {
-      "url": "/images/safari/camel/camel-riding-hero.webp",
-      "name": "camel-riding-hero.webp",
+      "url": "/images/safari/camel/camel-safari-02.jpg",
+      "name": "camel-safari-02.jpg",
       "type": "image",
-      "rel": "/images/safari/camel/camel-riding-hero.webp"
+      "rel": "/images/safari/camel/camel-safari-02.jpg"
     },
     {
-      "url": "/images/safari/horse/horse-riding-hero.jpg",
-      "name": "horse-riding-hero.jpg",
+      "url": "/images/safari/camel/camel-safari-03.jpg",
+      "name": "camel-safari-03.jpg",
       "type": "image",
-      "rel": "/images/safari/horse/horse-riding-hero.jpg"
+      "rel": "/images/safari/camel/camel-safari-03.jpg"
     },
     {
-      "url": "/images/safari/horse/horse-riding-hero.webp",
-      "name": "horse-riding-hero.webp",
+      "url": "/images/safari/camel/camel-safari-04.jpg",
+      "name": "camel-safari-04.jpg",
       "type": "image",
-      "rel": "/images/safari/horse/horse-riding-hero.webp"
+      "rel": "/images/safari/camel/camel-safari-04.jpg"
+    },
+    {
+      "url": "/images/safari/camel/camel-safari-05.jpg",
+      "name": "camel-safari-05.jpg",
+      "type": "image",
+      "rel": "/images/safari/camel/camel-safari-05.jpg"
+    },
+    {
+      "url": "/images/safari/camel/camel-safari-06.jpg",
+      "name": "camel-safari-06.jpg",
+      "type": "image",
+      "rel": "/images/safari/camel/camel-safari-06.jpg"
+    },
+    {
+      "url": "/images/safari/camel/camel-safari-07.jpg",
+      "name": "camel-safari-07.jpg",
+      "type": "image",
+      "rel": "/images/safari/camel/camel-safari-07.jpg"
+    },
+    {
+      "url": "/images/safari/horse/horse-safari-01.jpg",
+      "name": "horse-safari-01.jpg",
+      "type": "image",
+      "rel": "/images/safari/horse/horse-safari-01.jpg"
+    },
+    {
+      "url": "/images/safari/horse/horse-safari-02.jpg",
+      "name": "horse-safari-02.jpg",
+      "type": "image",
+      "rel": "/images/safari/horse/horse-safari-02.jpg"
+    },
+    {
+      "url": "/images/safari/horse/horse-safari-03.jpg",
+      "name": "horse-safari-03.jpg",
+      "type": "image",
+      "rel": "/images/safari/horse/horse-safari-03.jpg"
+    },
+    {
+      "url": "/images/safari/horse/horse-safari-04.jpg",
+      "name": "horse-safari-04.jpg",
+      "type": "image",
+      "rel": "/images/safari/horse/horse-safari-04.jpg"
+    },
+    {
+      "url": "/images/safari/horse/horse-safari-05.jpg",
+      "name": "horse-safari-05.jpg",
+      "type": "image",
+      "rel": "/images/safari/horse/horse-safari-05.jpg"
+    },
+    {
+      "url": "/images/safari/horse/horse-safari-06.jpg",
+      "name": "horse-safari-06.jpg",
+      "type": "image",
+      "rel": "/images/safari/horse/horse-safari-06.jpg"
+    },
+    {
+      "url": "/images/safari/horse/horse-safari-07.jpg",
+      "name": "horse-safari-07.jpg",
+      "type": "image",
+      "rel": "/images/safari/horse/horse-safari-07.jpg"
+    },
+    {
+      "url": "/images/safari/horse/horse-safari-08.jpg",
+      "name": "horse-safari-08.jpg",
+      "type": "image",
+      "rel": "/images/safari/horse/horse-safari-08.jpg"
+    },
+    {
+      "url": "/images/safari/horse/horse-safari-09.jpg",
+      "name": "horse-safari-09.jpg",
+      "type": "image",
+      "rel": "/images/safari/horse/horse-safari-09.jpg"
+    },
+    {
+      "url": "/images/safari/horse/horse-safari-10.jpg",
+      "name": "horse-safari-10.jpg",
+      "type": "image",
+      "rel": "/images/safari/horse/horse-safari-10.jpg"
+    },
+    {
+      "url": "/images/safari/horse/horse-safari-11.jpg",
+      "name": "horse-safari-11.jpg",
+      "type": "image",
+      "rel": "/images/safari/horse/horse-safari-11.jpg"
+    },
+    {
+      "url": "/images/safari/horse/horse-safari-12.jpg",
+      "name": "horse-safari-12.jpg",
+      "type": "image",
+      "rel": "/images/safari/horse/horse-safari-12.jpg"
     },
     {
       "url": "/images/safari/super-safari-combo-hero.jpg",

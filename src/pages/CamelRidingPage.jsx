@@ -13,9 +13,13 @@ import {
 } from 'lucide-react';
 
 const CAMEL_IMAGES = [
+  '/images/safari/camel/camel-safari-01.webp',
+  '/images/safari/camel/945717482_17971118256249299_4882128247291051947_n.jpg',
+  '/images/safari/camel/camel-safari-05.jpg',
+  '/images/safari/camel/940431881_18436099885149811_2988698808516894851_n.jpg',
+  '/images/safari/camel/camel-safari-02.jpg',
   '/images/safari/camel/camel-caravan.webp',
   '/images/real/camel-riding-hero.jpg',
-  '/images/romantic/romantic-bedouin-candlelight-dinner.jpg',
 ];
 
 export const CamelRidingPage = () => {

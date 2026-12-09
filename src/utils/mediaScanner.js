@@ -281,3 +281,71 @@ export function getMediaForCategory(category, subCategory = 'all', timeSlot = nu
 
 // ── Pre-load manifest as early as possible ────────────────────
 loadManifest();
+
+// ── Curated Fallback Lists (Ensures instant zero-flash load) ──
+const FALLBACK_ATV_DOUBLE = [
+  '/images/safari/atv/double/WhatsApp Image 2026-12-06 at 7.38.54 AM (1).jpeg',
+  '/images/safari/atv/double/WhatsApp Image 2026-10-05 at 11.27.24 AM.webp',
+  '/images/safari/atv/double/WhatsApp Image 2026-10-04 at 7.56.35 PM.jpeg',
+  '/images/safari/atv/double/WhatsApp Image 2026-10-04 at 7.56.35 PM (1).jpeg',
+  '/images/safari/atv/double/WhatsApp Image 2026-10-04 at 7.56.36 PM.jpeg',
+  '/images/safari/atv/double/WhatsApp Image 2026-10-05 at 11.26.00 AM (1).jpeg',
+  '/images/safari/atv/double/WhatsApp Image 2026-10-05 at 11.26.02 AM (1).jpeg',
+  '/images/safari/atv/double/WhatsApp Image 2026-10-05 at 11.27.21 AM.jpeg',
+  '/images/safari/atv/double/WhatsApp Image 2026-10-05 at 11.27.22 AM (1).jpeg',
+];
+
+const FALLBACK_ATV_SINGLE = [
+  '/images/safari/atv/single/943639507_17971118175249299_6536313039942650097_n.jpg',
+  '/images/safari/atv/single/WhatsApp Image 2026-12-06 at 7.38.54 AM.jpeg',
+  '/images/safari/atv/single/945400182_17971118226249299_2422973383248823582_n.jpg',
+  '/images/safari/atv/single/WhatsApp Image 2026-10-04 at 7.56.37 PM.jpeg',
+  '/images/safari/atv/single/945785966_17971118238249299_5127366436272609520_n.jpg',
+  '/images/safari/atv/single/WhatsApp Image 2026-10-05 at 11.25.59 AM.jpeg',
+  '/images/safari/atv/single/946365207_17971118268249299_924076744300008061_n.jpg',
+  '/images/safari/atv/single/WhatsApp Image 2026-10-05 at 11.25.59 AM (1).jpeg',
+  '/images/safari/atv/single/WhatsApp Image 2026-10-05 at 11.25.59 AM (2).jpeg',
+  '/images/safari/atv/single/WhatsApp Image 2026-10-05 at 11.26.00 AM.jpeg',
+  '/images/safari/atv/single/WhatsApp Image 2026-10-05 at 11.26.00 AM (2).jpeg',
+  '/images/safari/atv/single/WhatsApp Image 2026-10-05 at 11.26.02 AM.jpeg',
+  '/images/safari/atv/single/WhatsApp Image 2026-10-05 at 11.27.23 AM (2).jpeg',
+  '/images/safari/atv/single/WhatsApp Image 2026-10-10 at 10.28.52 AM.jpeg',
+  '/images/safari/atv/single/WhatsApp Image 2026-10-10 at 10.28.52 AM (1).jpeg',
+];
+
+function dedupeByBasename(priorityList, manifestList) {
+  const seenNames = new Set();
+  const result = [];
+  for (const url of [...priorityList, ...manifestList]) {
+    if (!url) continue;
+    const base = url.split('/').pop().toLowerCase();
+    if (seenNames.has(base)) continue;
+    seenNames.add(base);
+    result.push(url);
+  }
+  return result;
+}
+
+/**
+ * Returns alternating ATV images from double & single folders:
+ * double[0], single[0], double[1], single[1], ...
+ */
+export function getAlternatingAtvImages() {
+  const manifestDoubles = getDefaultManifestImages('atv', 'double');
+  const manifestSingles = getDefaultManifestImages('atv', 'single');
+
+  const doubles = dedupeByBasename(FALLBACK_ATV_DOUBLE, manifestDoubles);
+  const singles = dedupeByBasename(FALLBACK_ATV_SINGLE, manifestSingles);
+
+  const count = Math.max(doubles.length, singles.length);
+  const alternating = [];
+  for (let i = 0; i < count; i++) {
+    if (doubles.length > 0) {
+      alternating.push({ url: doubles[i % doubles.length], type: 'double' });
+    }
+    if (singles.length > 0) {
+      alternating.push({ url: singles[i % singles.length], type: 'single' });
+    }
+  }
+  return alternating;
+}

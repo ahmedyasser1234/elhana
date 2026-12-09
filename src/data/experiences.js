@@ -353,6 +353,9 @@ export const EXPERIENCES = [
     shortDescription: "Experience a scenic desert camel riding tour across Sinai valleys with Bedouin tea and hotel transfers included.",
     description: "Enjoy a true desert camel riding tour led by friendly Bedouin guides. Choose between 30 minutes ($10) or 1 full hour ($20). Includes hotel pickup and Bedouin tea.",
     images: [
+      "/images/safari/camel/camel-safari-01.webp",
+      "/images/safari/camel/945717482_17971118256249299_4882128247291051947_n.jpg",
+      "/images/safari/camel/camel-safari-05.jpg",
       "/images/safari/camel/camel-caravan.webp",
       "/images/real/camel-riding-hero.jpg"
     ],
@@ -392,7 +395,9 @@ export const EXPERIENCES = [
     shortDescription: "Gallop or walk on purebred Arabian horses across desert dunes or coastline with hotel transfers included.",
     description: "Whether you are a complete beginner or an experienced equestrian rider, enjoy an horseback ride through desert trails or coastal paths. Choose 30 minutes ($15) or 1 full hour ($25). Includes hotel pickup and safety gear.",
     images: [
-      "/images/safari/horse/horse-riding-hero.webp",
+      "/images/safari/horse/horse-safari-05.jpg",
+      "/images/safari/horse/horse-safari-01.jpg",
+      "/images/safari/horse/horse-safari-12.jpg",
       "/images/real/horse-riding-hero.jpg"
     ],
     duration: "2 - 3 Hours",
@@ -626,7 +631,7 @@ export const EXPERIENCES = [
       "/images/safari/super-safari-combo-hero.webp",
       "/images/real/polaris-buggy-family.webp",
       "/images/real/user-atv-safari.webp",
-      "/images/safari/camel/camel-riding-hero.webp",
+      "/images/safari/camel/camel-safari-01.webp",
       "/images/romantic/romantic-bedouin-candlelight-dinner.webp"
     ],
     duration: "6 Hours",
@@ -1050,7 +1055,7 @@ export const getLocalizedExperience = (experience, lang = 'en') => {
             desc: "الاستراحة داخل خيمة بدوية أصيلة وتناول الشاي البدوي بالأعشاب الطبيعية وسط أجواء الهدوء.",
             images: [
               "/images/romantic/romantic-bedouin-candlelight-dinner.jpg",
-              "/images/safari/bedouin/standard/camel-caravan.jpg"
+              "/images/real/camel-caravan.jpg"
             ]
           },
           {

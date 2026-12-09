@@ -9,6 +9,7 @@ import {
 import { EXPERIENCES, getLocalizedExperience } from '../data/experiences';
 import { useCurrency } from '../context/CurrencyContext';
 import StackSection from './StackSection';
+import { useMediaManifest, getAlternatingAtvImages } from '../utils/mediaScanner';
 
 const pad = (n) => String(n).padStart(2, '0');
 const toWebp = (url) => (url ? url.replace(/\.(jpg|jpeg|png)$/i, '.webp') : url);
@@ -39,13 +40,12 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeAr: 'سفاري البيتش باجي في الصحراء',
     groupBadgeEn: 'Sinai Desert Quad Safari',
     groupBadgeIt: 'Safari in Quad nel Deserto',
-    focus: 'center 50%',
+    focus: 'center 32%',
+    isAlternatingAtv: true,
     image: '/images/safari/atv/double/WhatsApp Image 2026-12-06 at 7.38.54 AM (1).jpeg',
     images: [
       '/images/safari/atv/double/WhatsApp Image 2026-12-06 at 7.38.54 AM (1).jpeg',
-      '/images/safari/atv/single/WhatsApp Image 2026-12-06 at 7.38.54 AM.jpeg',
-      '/images/real/user-atv-combined.webp',
-      '/images/real/user-atv-safari.webp'
+      '/images/safari/atv/single/943639507_17971118175249299_6536313039942650097_n.jpg'
     ]
   },
   {
@@ -96,7 +96,7 @@ const ORDERED_TRIP_DEFINITIONS = [
       '/images/safari/super-safari-combo-hero.webp',
       '/images/real/polaris-buggy-family.webp',
       '/images/real/user-atv-safari.webp',
-      '/images/safari/camel/camel-riding-hero.webp'
+      '/images/safari/camel/camel-safari-01.webp'
     ]
   },
   {
@@ -123,11 +123,12 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeEn: 'Desert Camel Riding Tour',
     groupBadgeIt: 'Tour a Dorso di Cammello nel Deserto',
     focus: 'center 35%',
-    image: '/images/safari/camel/camel-caravan.webp',
+    image: '/images/safari/camel/camel-safari-01.webp',
     images: [
-      '/images/safari/camel/camel-caravan.webp',
-      '/images/safari/camel/camel-riding-hero.webp',
-      '/images/excursions/dahab/dahab-canyon-camels.jpg'
+      '/images/safari/camel/camel-safari-01.webp',
+      '/images/safari/camel/945717482_17971118256249299_4882128247291051947_n.jpg',
+      '/images/safari/camel/camel-safari-05.jpg',
+      '/images/safari/camel/camel-caravan.webp'
     ]
   },
 
@@ -141,12 +142,13 @@ const ORDERED_TRIP_DEFINITIONS = [
     groupBadgeAr: 'ركوب الخيل العربي الأصيل',
     groupBadgeEn: 'Arabian Horseback Riding',
     groupBadgeIt: 'Passeggiata a Cavallo nel Deserto',
-    focus: 'center 45%',
-    image: '/images/safari/horse/horse-riding-hero.webp',
+    focus: 'center 32%',
+    image: '/images/safari/horse/horse-safari-05.jpg',
     images: [
-      '/images/safari/horse/horse-riding-hero.webp',
-      '/images/destinations/south-sinai-desert.jpg',
-      '/images/safari/camel/camel-riding-hero.webp'
+      '/images/safari/horse/horse-safari-05.jpg',
+      '/images/safari/horse/horse-safari-01.jpg',
+      '/images/safari/horse/horse-safari-12.jpg',
+      '/images/safari/horse/horse-safari-08.jpg'
     ]
   },
   {
@@ -471,8 +473,12 @@ const ORDERED_TRIP_DEFINITIONS = [
  */
 function TripCard({ trip, total, index, isAr, isIt, formatPrice, t, ArrowIcon }) {
   const cardImages = useMemo(
-    () => (trip.images && trip.images.length > 0 ? trip.images.slice(0, 4) : [trip.image]),
-    [trip.images, trip.image]
+    () => (
+      trip.images && trip.images.length > 0
+        ? (trip.isAlternatingAtv ? trip.images : trip.images.slice(0, 4))
+        : [trip.image]
+    ),
+    [trip.images, trip.image, trip.isAlternatingAtv]
   );
   const [activeImgIdx, setActiveImgIdx] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -513,7 +519,7 @@ function TripCard({ trip, total, index, isAr, isIt, formatPrice, t, ArrowIcon })
               i === safeActiveIdx ? 'opacity-100 z-[1]' : 'opacity-0 z-0 pointer-events-none'
             }`}
           >
-            {/\.(jpg|png)$/i.test(imgSrc) && (
+            {/\.(jpg|png)$/i.test(imgSrc) && !imgSrc.startsWith('/images/safari/') && (
               <source srcSet={encodeURI(toWebp(imgSrc))} type="image/webp" />
             )}
             <img
@@ -544,7 +550,7 @@ function TripCard({ trip, total, index, isAr, isIt, formatPrice, t, ArrowIcon })
         </div>
 
         {/* Multi-Photo Dots Navigation */}
-        {cardImages.length > 1 && (
+        {cardImages.length > 1 && cardImages.length <= 8 && (
           <div className="absolute bottom-2.5 inset-x-0 flex items-center justify-center gap-1.5 z-10 pointer-events-auto">
             {cardImages.map((_, i) => (
               <button
@@ -563,6 +569,13 @@ function TripCard({ trip, total, index, isAr, isIt, formatPrice, t, ArrowIcon })
                 aria-label={`Photo ${i + 1}`}
               />
             ))}
+          </div>
+        )}
+        {cardImages.length > 8 && (
+          <div className="absolute bottom-2.5 end-3 z-10 pointer-events-none">
+            <span dir="ltr" className="text-[10px] font-mono font-bold text-white bg-slate-950/70 backdrop-blur-md px-2 py-0.5 rounded-full border border-white/15">
+              {pad(safeActiveIdx + 1)} / {pad(cardImages.length)}
+            </span>
           </div>
         )}
       </div>
@@ -625,10 +638,13 @@ export default function TripStack({ startIndex = 2, trips: customTrips }) {
   const isAr = i18n.language === 'ar';
   const isIt = i18n.language === 'it';
   const ArrowIcon = isAr ? ArrowLeft : ArrowRight;
+  const { loading: mediaLoading } = useMediaManifest();
 
   // Resolve ordered trips with authentic high-res images and localized details
   const trips = useMemo(() => {
     if (customTrips && customTrips.length > 0) return customTrips;
+
+    const alternatingAtvUrls = getAlternatingAtvImages().map((s) => s.url);
 
     return ORDERED_TRIP_DEFINITIONS.map((item, idx) => {
       // Custom Transfer or Custom Experience Card
@@ -660,7 +676,13 @@ export default function TripStack({ startIndex = 2, trips: customTrips }) {
       const found = EXPERIENCES.find((e) => e.slug === item.slug) || EXPERIENCES[0];
       const localized = getLocalizedExperience(found, i18n.language);
       
-      const tripImage = item.image || (found.images && found.images.length > 0 ? found.images[0] : '/images/real/user-atv-safari.webp');
+      const resolvedImagesList = item.isAlternatingAtv && alternatingAtvUrls.length > 0
+        ? alternatingAtvUrls
+        : (item.images && item.images.length > 0
+          ? item.images
+          : (found.images && found.images.length > 0 ? found.images : [tripImage]));
+
+      const tripImage = resolvedImagesList[0] || item.image || (found.images && found.images.length > 0 ? found.images[0] : '/images/real/user-atv-safari.webp');
 
       const badgeLabel = isAr
         ? (item.groupBadgeAr || localized.categoryLabel || 'رحلة مميزة')
@@ -683,9 +705,8 @@ export default function TripStack({ startIndex = 2, trips: customTrips }) {
         categoryBadge: badgeLabel,
         group: item.group,
         image: tripImage,
-        images: item.images && item.images.length > 0
-          ? item.images
-          : (found.images && found.images.length > 0 ? found.images : [tripImage]),
+        images: resolvedImagesList,
+        isAlternatingAtv: !!item.isAlternatingAtv,
         href: item.href || `/experience/${found.slug}`,
         focus: item.focus || 'center 45%',
         rating: localized.rating || 4.9,
@@ -693,7 +714,7 @@ export default function TripStack({ startIndex = 2, trips: customTrips }) {
         isTransfer: false
       };
     });
-  }, [customTrips, i18n.language, isAr, isIt]);
+  }, [customTrips, i18n.language, isAr, isIt, mediaLoading]);
 
   const total = trips.length;
 
