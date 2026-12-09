@@ -808,40 +808,90 @@ export const SafariUnifiedPage = ({ defaultTab = 'atv' }) => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
 
-        {/* 1. Big Hero Banner Header */}
-        <div className="relative rounded-3xl overflow-hidden bg-slate-900 text-white p-6 sm:p-10 md:p-12 min-h-[340px] sm:min-h-[380px] flex flex-col justify-between border border-amber-400/20 shadow-xl">
-          <img
-            src={currentTabInfo.heroImage}
-            alt={currentTabInfo.heroTitle}
-            onError={(e) => {
-              e.target.onerror = null;
-              e.target.src = '/images/real/atv-quad-hero.png';
-            }}
-            className="absolute inset-0 w-full h-full object-cover object-center filter brightness-90 contrast-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/40 to-transparent rtl:bg-gradient-to-l"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-black/20"></div>
+        {/* 1. Cinematic Luxury Safari Hero Section */}
+        <section
+          aria-label={currentTabInfo.heroTitle}
+          className="group relative rounded-[24px] sm:rounded-[32px] lg:rounded-[36px] overflow-hidden bg-[#071120] text-white min-h-[330px] sm:min-h-[450px] md:min-h-[500px] lg:min-h-[525px] xl:min-h-[545px] flex flex-col justify-between p-4 sm:p-8 md:p-11 lg:px-14 lg:py-9 border border-sky-200/15 ring-1 ring-inset ring-white/10 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.32),0_10px_28px_-10px_rgba(2,132,199,0.14)]"
+        >
+          {/* Background Photography — Preserved with Cinematic Framing & Smooth Settle */}
+          <motion.div
+            key={currentTabInfo.heroImage}
+            initial={{ opacity: 0.92, scale: 1.03 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-0 w-full h-full will-change-transform"
+          >
+            <img
+              src={currentTabInfo.heroImage}
+              alt={currentTabInfo.heroTitle}
+              onError={(e) => {
+                e.target.onerror = null;
+                e.target.src = '/images/real/atv-quad-hero.png';
+              }}
+              className="w-full h-full object-cover object-[52%_30%] sm:object-[50%_38%] contrast-[1.04] saturate-[1.05] brightness-[0.97] transition-transform duration-[1200ms] ease-out group-hover:scale-[1.02]"
+            />
+          </motion.div>
 
-          {/* Top Overlapping Breadcrumbs */}
-          <div className="relative z-10">
+          {/* Multi-Layer Atmospheric Scrim (Right-Darker in RTL for crisp Arabic legibility, Left-Clear to preserve riders & dunes) */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background: isAr
+                ? 'linear-gradient(270deg, rgba(4, 12, 24, 0.88) 0%, rgba(4, 12, 24, 0.62) 28%, rgba(4, 12, 24, 0.20) 56%, rgba(4, 12, 24, 0.03) 100%)'
+                : 'linear-gradient(90deg, rgba(4, 12, 24, 0.88) 0%, rgba(4, 12, 24, 0.62) 28%, rgba(4, 12, 24, 0.20) 56%, rgba(4, 12, 24, 0.03) 100%)'
+            }}
+          />
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background: 'linear-gradient(180deg, rgba(4, 12, 24, 0.32) 0%, rgba(4, 12, 24, 0.02) 28%, rgba(4, 12, 24, 0.14) 56%, rgba(4, 12, 24, 0.88) 100%)'
+            }}
+          />
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background: isAr
+                ? 'radial-gradient(ellipse 55% 65% at 88% 88%, rgba(2, 132, 199, 0.20), transparent 70%)'
+                : 'radial-gradient(ellipse 55% 65% at 12% 88%, rgba(2, 132, 199, 0.20), transparent 70%)'
+            }}
+          />
+
+          {/* Subtle Top Architectural Specular Highlight */}
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-300/35 to-transparent z-10" />
+
+          {/* Top Floating Minimal Glass Breadcrumbs */}
+          <div className="relative z-10 flex items-start justify-start">
             <Breadcrumbs
               items={[
                 { label: isAr ? 'رحلات سفاري الصحراء' : 'Desert Safaris', link: '/safari' },
                 { label: currentTabInfo.heroTitle }
               ]}
-              variant="hero"
+              variant="hero-glass"
             />
           </div>
 
-          <div className="relative z-10 max-w-3xl space-y-3 pt-6 text-start rtl:text-right">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black font-heading text-white tracking-tight leading-tight drop-shadow-md">
+          {/* Bottom Editorial Content Block — Balanced Hierarchy & Generous Negative Space */}
+          <motion.div
+            key={`${activeTab}-${activeSubTab}`}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 max-w-3xl pt-14 sm:pt-20 md:pt-24 text-start rtl:text-right"
+          >
+            {/* Subtle El Hana Safari Brand Blue Accent Line */}
+            <div className="flex items-center gap-2 mb-2.5 sm:mb-3.5" aria-hidden="true">
+              <span className="h-[3px] w-9 sm:w-12 rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] rtl:bg-gradient-to-l shadow-[0_1px_10px_rgba(56,189,248,0.35)]" />
+              <span className="h-px w-9 sm:w-14 bg-gradient-to-r from-white/35 to-transparent rtl:bg-gradient-to-l" />
+            </div>
+
+            <h1 className="text-[1.45rem] sm:text-4xl md:text-[2.65rem] lg:text-[2.85rem] xl:text-[3rem] font-black font-heading text-white leading-[1.2] tracking-tight rtl:tracking-normal drop-shadow-[0_4px_24px_rgba(2,6,23,0.7)]">
               {currentTabInfo.heroTitle}
             </h1>
-            <p className="text-slate-200 text-sm md:text-base leading-relaxed font-medium max-w-2xl drop-shadow-sm">
+            <p className="mt-2 sm:mt-3 text-white/85 text-[12.5px] sm:text-[15px] md:text-[16px] leading-[1.72] sm:leading-[1.8] font-normal max-w-lg lg:max-w-[33.5rem] drop-shadow-[0_2px_12px_rgba(2,6,23,0.7)]">
               {currentTabBase.heroSubtitle}
             </p>
-          </div>
-        </div>
+          </motion.div>
+        </section>
 
         {/* 2. Unified Safari Category & Sub-Category Selector Card */}
         <div className="bg-white rounded-3xl p-3.5 sm:p-5 border border-slate-200/80 shadow-md space-y-4">
