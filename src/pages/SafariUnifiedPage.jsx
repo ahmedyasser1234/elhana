@@ -549,7 +549,7 @@ export const SafariUnifiedPage = ({ defaultTab = 'atv' }) => {
     badge: currentSubDetails.badge,
     startingPrice: currentSubDetails.startingPrice,
     galleryTitle: currentSubDetails.galleryTitle,
-    heroImage: resolvedImages[0] || currentTabBase.heroImage,
+    heroImage: currentSubDetails.images?.[0] || currentTabBase.heroImage,
     images: resolvedImages
   };
 
@@ -799,68 +799,65 @@ export const SafariUnifiedPage = ({ defaultTab = 'atv' }) => {
     : currentTabBase.heroSubtitle;
 
   return (
-    <div className="pt-24 pb-20 bg-[#FAF9F6] text-slate-900 min-h-screen overflow-x-hidden max-w-full">
+    <div className="pb-20 bg-[#FAF9F6] text-slate-900 min-h-screen overflow-x-hidden max-w-full">
       <SEOHead
         title={pageTitle}
         description={pageDesc}
         canonicalUrl={canonicalUrl}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-
-        {/* 1. Cinematic Luxury Safari Hero Section */}
-        <section
-          aria-label={currentTabInfo.heroTitle}
-          className="group relative rounded-[24px] sm:rounded-[32px] lg:rounded-[36px] overflow-hidden bg-[#071120] text-white min-h-[330px] sm:min-h-[450px] md:min-h-[500px] lg:min-h-[525px] xl:min-h-[545px] flex flex-col justify-between p-4 sm:p-8 md:p-11 lg:px-14 lg:py-9 border border-sky-200/15 ring-1 ring-inset ring-white/10 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.32),0_10px_28px_-10px_rgba(2,132,199,0.14)]"
+      {/* 1. Full-Bleed Cinematic Luxury Safari Hero Section */}
+      <section
+        aria-label={currentTabInfo.heroTitle}
+        className="group relative w-full overflow-hidden bg-[#071120] text-white min-h-[340px] sm:min-h-[460px] md:min-h-[520px] lg:min-h-[580px] xl:min-h-[620px] flex flex-col rounded-b-[24px] sm:rounded-b-[32px] lg:rounded-b-[40px] border-b border-sky-200/15 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.28),0_10px_28px_-10px_rgba(2,132,199,0.12)]"
+      >
+        {/* Background Photography — Full-Bleed Edge-to-Edge with Cinematic Framing */}
+        <motion.div
+          key={currentTabInfo.heroImage}
+          initial={{ opacity: 0.92, scale: 1.03 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute inset-0 w-full h-full will-change-transform"
         >
-          {/* Background Photography — Preserved with Cinematic Framing & Smooth Settle */}
-          <motion.div
-            key={currentTabInfo.heroImage}
-            initial={{ opacity: 0.92, scale: 1.03 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-0 w-full h-full will-change-transform"
-          >
-            <img
-              src={currentTabInfo.heroImage}
-              alt={currentTabInfo.heroTitle}
-              onError={(e) => {
-                e.target.onerror = null;
-                e.target.src = '/images/real/atv-quad-hero.png';
-              }}
-              className="w-full h-full object-cover object-[52%_30%] sm:object-[50%_38%] contrast-[1.04] saturate-[1.05] brightness-[0.97] transition-transform duration-[1200ms] ease-out group-hover:scale-[1.02]"
-            />
-          </motion.div>
-
-          {/* Multi-Layer Atmospheric Scrim (Right-Darker in RTL for crisp Arabic legibility, Left-Clear to preserve riders & dunes) */}
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background: isAr
-                ? 'linear-gradient(270deg, rgba(4, 12, 24, 0.88) 0%, rgba(4, 12, 24, 0.62) 28%, rgba(4, 12, 24, 0.20) 56%, rgba(4, 12, 24, 0.03) 100%)'
-                : 'linear-gradient(90deg, rgba(4, 12, 24, 0.88) 0%, rgba(4, 12, 24, 0.62) 28%, rgba(4, 12, 24, 0.20) 56%, rgba(4, 12, 24, 0.03) 100%)'
+          <img
+            src={currentTabInfo.heroImage}
+            alt={currentTabInfo.heroTitle}
+            onError={(e) => {
+              e.target.onerror = null;
+              e.target.src = '/images/real/atv-quad-hero.png';
             }}
+            className="w-full h-full object-cover object-[51%_32%] sm:object-[50%_38%] contrast-[1.04] saturate-[1.05] brightness-[0.97] transition-transform duration-[1200ms] ease-out group-hover:scale-[1.02]"
           />
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background: 'linear-gradient(180deg, rgba(4, 12, 24, 0.32) 0%, rgba(4, 12, 24, 0.02) 28%, rgba(4, 12, 24, 0.14) 56%, rgba(4, 12, 24, 0.88) 100%)'
-            }}
-          />
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background: isAr
-                ? 'radial-gradient(ellipse 55% 65% at 88% 88%, rgba(2, 132, 199, 0.20), transparent 70%)'
-                : 'radial-gradient(ellipse 55% 65% at 12% 88%, rgba(2, 132, 199, 0.20), transparent 70%)'
-            }}
-          />
+        </motion.div>
 
-          {/* Subtle Top Architectural Specular Highlight */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-300/35 to-transparent z-10" />
+        {/* Multi-Layer Atmospheric Scrim (Right-Darker in RTL for crisp Arabic legibility, Left-Clear to preserve riders & dunes) */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: isAr
+              ? 'linear-gradient(270deg, rgba(4, 12, 24, 0.88) 0%, rgba(4, 12, 24, 0.62) 28%, rgba(4, 12, 24, 0.20) 56%, rgba(4, 12, 24, 0.03) 100%)'
+              : 'linear-gradient(90deg, rgba(4, 12, 24, 0.88) 0%, rgba(4, 12, 24, 0.62) 28%, rgba(4, 12, 24, 0.20) 56%, rgba(4, 12, 24, 0.03) 100%)'
+          }}
+        />
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: 'linear-gradient(180deg, rgba(4, 12, 24, 0.30) 0%, rgba(4, 12, 24, 0.02) 28%, rgba(4, 12, 24, 0.14) 56%, rgba(4, 12, 24, 0.88) 100%)'
+          }}
+        />
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: isAr
+              ? 'radial-gradient(ellipse 55% 65% at 88% 88%, rgba(2, 132, 199, 0.20), transparent 70%)'
+              : 'radial-gradient(ellipse 55% 65% at 12% 88%, rgba(2, 132, 199, 0.20), transparent 70%)'
+          }}
+        />
 
+        {/* Inner Content Aligned to Page Container */}
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-between py-5 sm:py-8 md:py-10 lg:py-11">
           {/* Top Floating Minimal Glass Breadcrumbs */}
-          <div className="relative z-10 flex items-start justify-start">
+          <div className="flex items-start justify-start">
             <Breadcrumbs
               items={[
                 { label: isAr ? 'رحلات سفاري الصحراء' : 'Desert Safaris', link: '/safari' },
@@ -876,7 +873,7 @@ export const SafariUnifiedPage = ({ defaultTab = 'atv' }) => {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 max-w-3xl pt-14 sm:pt-20 md:pt-24 text-start rtl:text-right"
+            className="max-w-3xl pt-14 sm:pt-20 md:pt-24 text-start rtl:text-right"
           >
             {/* Subtle El Hana Safari Brand Blue Accent Line */}
             <div className="flex items-center gap-2 mb-2.5 sm:mb-3.5" aria-hidden="true">
@@ -891,7 +888,10 @@ export const SafariUnifiedPage = ({ defaultTab = 'atv' }) => {
               {currentTabBase.heroSubtitle}
             </p>
           </motion.div>
-        </section>
+        </div>
+      </section>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 mt-6 sm:mt-8">
 
         {/* 2. Unified Safari Category & Sub-Category Selector Card */}
         <div className="bg-white rounded-3xl p-3.5 sm:p-5 border border-slate-200/80 shadow-md space-y-4">
