@@ -827,7 +827,7 @@ export const SafariUnifiedPage = ({ defaultTab = 'atv' }) => {
 
   const isAtvSlideshow = Boolean(activeAtvSlide);
   const mobileFocusClass = isAtvSlideshow
-    ? 'object-[50%_24%] md:object-center'
+    ? 'object-[50%_24%] sm:object-[50%_36%]'
     : activeTab === 'buggy'
       ? 'object-[76%_36%] sm:object-[50%_38%]'
       : 'object-[55%_36%] sm:object-[50%_38%]';
@@ -847,7 +847,7 @@ export const SafariUnifiedPage = ({ defaultTab = 'atv' }) => {
         onMouseLeave={() => setIsHeroPaused(false)}
         className="group relative w-full overflow-hidden bg-[#071120] text-white min-h-[100svh] flex flex-col shadow-[0_24px_60px_-15px_rgba(15,23,42,0.28)]"
       >
-        {/* Background Photography — Full-Width & Full-Viewport Height (Uncropped on mobile, Ambient atmospheric backdrop behind portrait stage on desktop for ATV slides) */}
+        {/* Background Photography — Full-Width & Full-Viewport Height */}
         <AnimatePresence mode="sync">
           <motion.div
             key={currentTabInfo.heroImage}
@@ -864,11 +864,7 @@ export const SafariUnifiedPage = ({ defaultTab = 'atv' }) => {
                 e.target.onerror = null;
                 e.target.src = '/images/real/user-atv-combined.webp';
               }}
-              className={`w-full h-full object-cover ${mobileFocusClass} ${
-                isAtvSlideshow
-                  ? 'brightness-[0.94] contrast-[1.04] saturate-[1.05] md:blur-xl md:scale-110 md:brightness-[0.46] md:saturate-[1.15]'
-                  : 'contrast-[1.04] saturate-[1.05] brightness-[0.97] transition-transform duration-[1200ms] ease-out group-hover:scale-[1.02]'
-              }`}
+              className={`w-full h-full object-cover ${mobileFocusClass} contrast-[1.04] saturate-[1.05] brightness-[0.97] transition-transform duration-[1200ms] ease-out group-hover:scale-[1.02]`}
             />
           </motion.div>
         </AnimatePresence>
@@ -898,7 +894,7 @@ export const SafariUnifiedPage = ({ defaultTab = 'atv' }) => {
         />
 
         {/* Inner Content Aligned to Page Container (Padded Cleanly Below Transparent Navbar) */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-between pt-[calc(var(--header-h)+1.25rem)] sm:pt-[calc(var(--header-h)+1.75rem)] pb-20 sm:pb-16 lg:pb-20">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-between pt-[calc(var(--header-h)+1.25rem)] sm:pt-[calc(var(--header-h)+1.75rem)] pb-20 sm:pb-12 lg:pb-14">
           {/* Top Floating Minimal Glass Breadcrumbs */}
           <div className="flex items-start justify-start">
             <Breadcrumbs
@@ -910,137 +906,76 @@ export const SafariUnifiedPage = ({ defaultTab = 'atv' }) => {
             />
           </div>
 
-          {isAtvSlideshow ? (
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10 items-end md:items-center my-auto pt-8 sm:pt-10">
-              {/* Right Column (RTL) — Editorial Typography & Alternating Slide Indicator */}
-              <motion.div
-                key={`${activeTab}-${activeSubTab}`}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                className="md:col-span-7 text-start rtl:text-right pt-24 md:pt-0"
-              >
-                {/* Subtle El Hana Safari Brand Blue Accent Line */}
-                <div className="flex items-center gap-2 mb-2.5 sm:mb-3.5" aria-hidden="true">
-                  <span className="h-[3px] w-9 sm:w-12 rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] rtl:bg-gradient-to-l shadow-[0_1px_10px_rgba(56,189,248,0.35)]" />
-                  <span className="h-px w-9 sm:w-14 bg-gradient-to-r from-white/35 to-transparent rtl:bg-gradient-to-l" />
-                </div>
-
-                <h1 className="text-[1.45rem] sm:text-4xl md:text-[2.4rem] lg:text-[2.75rem] xl:text-[3rem] font-black font-heading text-white leading-[1.2] tracking-tight rtl:tracking-normal drop-shadow-[0_4px_24px_rgba(2,6,23,0.7)]">
-                  {currentTabInfo.heroTitle}
-                </h1>
-                <p className="mt-2 sm:mt-3 text-white/85 text-[12.5px] sm:text-[15px] md:text-[16px] leading-[1.72] sm:leading-[1.8] font-normal max-w-lg lg:max-w-[33.5rem] drop-shadow-[0_2px_12px_rgba(2,6,23,0.7)]">
-                  {currentTabBase.heroSubtitle}
-                </p>
-
-                {/* Minimal Alternating Double / Single Slide Pill & Controls */}
-                {alternatingAtvSlides.length > 1 && (
-                  <div className="mt-4 sm:mt-5 inline-flex items-center gap-2.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-slate-950/50 backdrop-blur-md border border-white/15 ring-1 ring-inset ring-white/5 shadow-lg">
-                    <span className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-white whitespace-nowrap">
-                      <span
-                        className={`w-2 h-2 rounded-full shrink-0 ${
-                          activeAtvSlide.type === 'double' ? 'bg-amber-400' : 'bg-[#38BDF8]'
-                        }`}
-                      />
-                      <span>
-                        {activeAtvSlide.type === 'double'
-                          ? (isAr ? 'بيتش باجي دابل' : 'Double ATV')
-                          : (isAr ? 'بيتش باجي سنجل' : 'Single ATV')}
-                      </span>
-                    </span>
-
-                    <span className="h-3.5 w-px bg-white/20" aria-hidden="true" />
-
-                    <span dir="ltr" className="text-xs font-sans font-semibold text-white/85 tabular-nums">
-                      {String(safeHeroSlideIdx + 1).padStart(2, '0')} / {String(alternatingAtvSlides.length).padStart(2, '0')}
-                    </span>
-
-                    <div className="flex items-center gap-1">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setHeroSlideIdx((prev) =>
-                            prev > 0 ? prev - 1 : alternatingAtvSlides.length - 1
-                          )
-                        }
-                        aria-label={isAr ? 'الصورة السابقة' : 'Previous photo'}
-                        className="w-6 h-6 rounded-full bg-white/10 hover:bg-[#0284C7] text-white flex items-center justify-center transition-colors cursor-pointer"
-                      >
-                        <ChevronRight className="w-3.5 h-3.5 ltr:rotate-180" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setHeroSlideIdx((prev) => (prev + 1) % alternatingAtvSlides.length)
-                        }
-                        aria-label={isAr ? 'الصورة التالية' : 'Next photo'}
-                        className="w-6 h-6 rounded-full bg-white/10 hover:bg-[#0284C7] text-white flex items-center justify-center transition-colors cursor-pointer"
-                      >
-                        <ChevronLeft className="w-3.5 h-3.5 ltr:rotate-180" />
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </motion.div>
-
-              {/* Left Column (RTL, Desktop & Tablet) — Uncropped Portrait Showcase Stage */}
-              <div className="hidden md:flex md:col-span-5 justify-end">
-                <div className="relative w-full max-w-[300px] lg:max-w-[350px] xl:max-w-[380px] aspect-[4/5] max-h-[calc(100svh-var(--header-h)-8rem)] rounded-[28px] overflow-hidden shadow-[0_30px_70px_-15px_rgba(2,6,23,0.75)] ring-1 ring-white/20 bg-slate-900/90">
-                  <AnimatePresence mode="sync">
-                    <motion.img
-                      key={activeAtvSlide.url}
-                      src={activeAtvSlide.url}
-                      alt={`${currentTabInfo.heroTitle} - ${activeAtvSlide.type === 'double' ? 'Double' : 'Single'}`}
-                      initial={{ opacity: 0, scale: 1.04 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-                      onError={(e) => {
-                        e.target.onerror = null;
-                        e.target.src = '/images/real/user-atv-combined.webp';
-                      }}
-                      className="absolute inset-0 w-full h-full object-cover object-[50%_24%]"
-                    />
-                  </AnimatePresence>
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-black/15" />
-                  <div className="absolute top-3.5 start-3.5 z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-950/60 backdrop-blur-md border border-white/15 text-[11px] font-bold text-white">
-                    <span
-                      className={`w-1.5 h-1.5 rounded-full ${
-                        activeAtvSlide.type === 'double' ? 'bg-amber-400' : 'bg-[#38BDF8]'
-                      }`}
-                    />
-                    <span>
-                      {activeAtvSlide.type === 'double'
-                        ? (isAr ? 'دابل (راكبين)' : 'Double Quad')
-                        : (isAr ? 'سنجل (فردي)' : 'Single Quad')}
-                    </span>
-                  </div>
-                </div>
-              </div>
+          {/* Bottom Editorial Content Block */}
+          <motion.div
+            key={`${activeTab}-${activeSubTab}`}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-3xl pt-14 sm:pt-20 md:pt-24 text-start rtl:text-right"
+          >
+            {/* Subtle El Hana Safari Brand Blue Accent Line */}
+            <div className="flex items-center gap-2 mb-2.5 sm:mb-3.5" aria-hidden="true">
+              <span className="h-[3px] w-9 sm:w-12 rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] rtl:bg-gradient-to-l shadow-[0_1px_10px_rgba(56,189,248,0.35)]" />
+              <span className="h-px w-9 sm:w-14 bg-gradient-to-r from-white/35 to-transparent rtl:bg-gradient-to-l" />
             </div>
-          ) : (
-            /* Bottom Editorial Content Block — Widescreen Hero Tabs (Buggy, Bedouin, Camel, Horse) */
-            <motion.div
-              key={`${activeTab}-${activeSubTab}`}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="max-w-3xl pt-14 sm:pt-20 md:pt-24 text-start rtl:text-right"
-            >
-              {/* Subtle El Hana Safari Brand Blue Accent Line */}
-              <div className="flex items-center gap-2 mb-2.5 sm:mb-3.5" aria-hidden="true">
-                <span className="h-[3px] w-9 sm:w-12 rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] rtl:bg-gradient-to-l shadow-[0_1px_10px_rgba(56,189,248,0.35)]" />
-                <span className="h-px w-9 sm:w-14 bg-gradient-to-r from-white/35 to-transparent rtl:bg-gradient-to-l" />
-              </div>
 
-              <h1 className="text-[1.45rem] sm:text-4xl md:text-[2.65rem] lg:text-[2.85rem] xl:text-[3rem] font-black font-heading text-white leading-[1.2] tracking-tight rtl:tracking-normal drop-shadow-[0_4px_24px_rgba(2,6,23,0.7)]">
-                {currentTabInfo.heroTitle}
-              </h1>
-              <p className="mt-2 sm:mt-3 text-white/85 text-[12.5px] sm:text-[15px] md:text-[16px] leading-[1.72] sm:leading-[1.8] font-normal max-w-lg lg:max-w-[33.5rem] drop-shadow-[0_2px_12px_rgba(2,6,23,0.7)]">
-                {currentTabBase.heroSubtitle}
-              </p>
-            </motion.div>
-          )}
+            <h1 className="text-[1.45rem] sm:text-4xl md:text-[2.65rem] lg:text-[2.85rem] xl:text-[3rem] font-black font-heading text-white leading-[1.2] tracking-tight rtl:tracking-normal drop-shadow-[0_4px_24px_rgba(2,6,23,0.7)]">
+              {currentTabInfo.heroTitle}
+            </h1>
+            <p className="mt-2 sm:mt-3 text-white/85 text-[12.5px] sm:text-[15px] md:text-[16px] leading-[1.72] sm:leading-[1.8] font-normal max-w-lg lg:max-w-[33.5rem] drop-shadow-[0_2px_12px_rgba(2,6,23,0.7)]">
+              {currentTabBase.heroSubtitle}
+            </p>
+
+            {/* Minimal Alternating Double / Single Slide Pill & Controls */}
+            {isAtvSlideshow && alternatingAtvSlides.length > 1 && (
+              <div className="mt-4 sm:mt-5 inline-flex items-center gap-2.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-slate-950/50 backdrop-blur-md border border-white/15 ring-1 ring-inset ring-white/5 shadow-lg">
+                <span className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-white whitespace-nowrap">
+                  <span
+                    className={`w-2 h-2 rounded-full shrink-0 ${
+                      activeAtvSlide.type === 'double' ? 'bg-amber-400' : 'bg-[#38BDF8]'
+                    }`}
+                  />
+                  <span>
+                    {activeAtvSlide.type === 'double'
+                      ? (isAr ? 'بيتش باجي دابل' : 'Double ATV')
+                      : (isAr ? 'بيتش باجي سنجل' : 'Single ATV')}
+                  </span>
+                </span>
+
+                <span className="h-3.5 w-px bg-white/20" aria-hidden="true" />
+
+                <span dir="ltr" className="text-xs font-sans font-semibold text-white/85 tabular-nums">
+                  {String(safeHeroSlideIdx + 1).padStart(2, '0')} / {String(alternatingAtvSlides.length).padStart(2, '0')}
+                </span>
+
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setHeroSlideIdx((prev) =>
+                        prev > 0 ? prev - 1 : alternatingAtvSlides.length - 1
+                      )
+                    }
+                    aria-label={isAr ? 'الصورة السابقة' : 'Previous photo'}
+                    className="w-6 h-6 rounded-full bg-white/10 hover:bg-[#0284C7] text-white flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-3.5 h-3.5 ltr:rotate-180" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setHeroSlideIdx((prev) => (prev + 1) % alternatingAtvSlides.length)
+                    }
+                    aria-label={isAr ? 'الصورة التالية' : 'Next photo'}
+                    className="w-6 h-6 rounded-full bg-white/10 hover:bg-[#0284C7] text-white flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-3.5 h-3.5 ltr:rotate-180" />
+                  </button>
+                </div>
+              </div>
+            )}
+          </motion.div>
         </div>
       </section>
 
